@@ -1,0 +1,15 @@
+node_modules
+dist
+.local
+.env
+.env.local
+.env.*.local
+supabase/.env
+supabase/.env.local
+supabase/.temp
+.vercel
+*.log
+.DS_Store
+
+.vercel
+.env*
