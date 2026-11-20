@@ -3,8 +3,9 @@ import type { ThemeUI } from "./types";
 import { THEME_ID } from "./actif";
 import { ui as corvel } from "./corvel";
 import { ui as editorial } from "./editorial";
+import { ui as nuit } from "./nuit";
 
-const choisi: Partial<ThemeUI> = THEME_ID === "editorial" ? editorial : {};
+const choisi: Partial<ThemeUI> = THEME_ID === "editorial" ? editorial : THEME_ID === "nuit" ? nuit : {};
 
 export const ui: ThemeUI = { ...corvel, ...choisi };
 export { THEME_ID };

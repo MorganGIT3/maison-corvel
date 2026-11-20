@@ -22,10 +22,10 @@ export interface EntreeNav {
 }
 
 export const NAVIGATION: EntreeNav[] = [
-  { to: "/", label: "Mes acheteurs", icone: Sparkles, badge: "messages" },
+  { to: "/", label: "Mes acheteurs", court: "Acheteurs", icone: Sparkles, badge: "messages" },
   { to: "/tableau-de-bord", label: "Tableau de bord", icone: LayoutDashboard },
   { to: "/estimations", label: "Estimations", icone: Calculator },
-  { to: "/messages", label: "Messages 24 h/24", icone: MessagesSquare },
+  { to: "/messages", label: "Messages 24 h/24", court: "Messages", icone: MessagesSquare },
   { to: "/biens", label: "Biens", icone: House },
   { to: "/visites", label: "Visites", icone: KeyRound },
   { to: "/locataires", label: "Dossiers locataires", court: "Locataires", icone: FolderCheck },

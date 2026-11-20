@@ -1,1 +1,274 @@
-/* Design nuit */
+/* ═════════════════ Design « Nuit » ═════════════════
+   Le luxe du soir : noir chaud, os, champagne. Cormorant pour les titres, Jost pour le texte.
+   Les petites valeurs des gammes servent de fonds (sombres), les grandes de textes (claires). */
+
+:root[data-theme="nuit"] {
+  color-scheme: dark;
+  --police-texte: "Jost Variable", "Jost", ui-sans-serif, system-ui, sans-serif;
+  --police-titre: "Cormorant Garamond Variable", "Cormorant Garamond", Georgia, serif;
+  --police-mono: "Jost Variable", ui-monospace, monospace;
+  --police-note: "Cormorant Garamond Variable", Georgia, serif;
+
+  --cream: #f3ebdc;
+  --ink: #f3ebdc;
+
+  --forest-50: #1a1712;
+  --forest-100: #221e18;
+  --forest-200: #2e2920;
+  --forest-300: #4a4234;
+  --forest-400: #7e735f;
+  --forest-500: #a8997c;
+  --forest-600: #c8b794;
+  --forest-700: #dccba6;
+  --forest-800: #eadbb8;
+  --forest-900: #f3ebdc;
+  --forest-950: #070605;
+
+  --gold-50: #1e1910;
+  --gold-100: #2a2216;
+  --gold-200: #3b301e;
+  --gold-300: #ebd6aa;
+  --gold-400: #e2cb9b;
+  --gold-500: #d2b47c;
+  --gold-600: #ddc291;
+  --gold-700: #e5ce9f;
+  --gold-800: #eedcb4;
+  --gold-900: #f6e9cc;
+
+  --sand-50: #121009;
+  --sand-100: #1a1712;
+  --sand-200: #29251e;
+  --sand-300: #3a352c;
+  --sand-400: #6e6656;
+  --sand-500: #8f8674;
+  --sand-600: #afa592;
+  --sand-700: #cbc1ad;
+  --sand-800: #e2d9c7;
+  --sand-900: #f3ebdc;
+
+  --clay-50: #2a1611;
+  --clay-100: #3a1e16;
+  --clay-200: #5c2c20;
+  --clay-500: #d2694d;
+  --clay-600: #eb8a6e;
+  --clay-700: #f2a48c;
+
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-xl: 14px;
+  --r-2xl: 16px;
+  --r-3xl: 20px;
+  --r-panneau: 26px;
+  --ombre-soft: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 30px -14px rgb(0 0 0 / 0.7);
+  --ombre-lift: 0 2px 4px rgb(0 0 0 / 0.5), 0 26px 50px -20px rgb(0 0 0 / 0.85);
+  --ombre-glow: 0 0 0 1px rgb(214 189 141 / 0.35), 0 14px 40px -12px rgb(214 189 141 / 0.4);
+
+  --radius: 12px;
+  --background: #0b0a08;
+  --foreground: #f3ebdc;
+  --card: #15130f;
+  --card-foreground: #f3ebdc;
+  --popover: #16140f;
+  --popover-foreground: #f3ebdc;
+  --primary: #e2cb9b;
+  --primary-foreground: #0b0a08;
+  --secondary: #1c1914;
+  --secondary-foreground: #f3ebdc;
+  --muted: #1a1712;
+  --muted-foreground: #a39b8a;
+  --accent: #221e17;
+  --accent-foreground: #f3ebdc;
+  --destructive: #e07a5f;
+  --border: #2a2620;
+  --input: #3a342b;
+  --ring: #d2b47c;
+}
+
+[data-theme="nuit"] body {
+  background-color: #0b0a08;
+  font-size-adjust: 0.52;
+  letter-spacing: 0.01em;
+}
+[data-theme="nuit"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+[data-theme="nuit"] ::selection {
+  background: rgb(214 189 141 / 0.3);
+}
+[data-theme="nuit"] :is(h1, h2, h3, .font-display) {
+  font-size-adjust: 0.47;
+  letter-spacing: -0.004em;
+}
+[data-theme="nuit"] h1,
+[data-theme="nuit"] h2 {
+  font-weight: 400;
+}
+
+/* halo qui respire derrière les pages */
+.nuit-halo {
+  background:
+    radial-gradient(60% 50% at 20% 0%, rgb(214 189 141 / 0.1), transparent 70%),
+    radial-gradient(45% 40% at 85% 10%, rgb(160 120 70 / 0.08), transparent 70%);
+  animation: nuit-respire 14s ease-in-out infinite;
+}
+@keyframes nuit-respire {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(20px);
+  }
+}
+.nuit-dore {
+  background: linear-gradient(135deg, #f6e7c1 0%, #d8bc85 45%, #a9874f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.nuit-bouton-or {
+  background: linear-gradient(135deg, #f1dfb6, #c6a468);
+  color: #0b0a08;
+  box-shadow: 0 12px 30px -12px rgb(214 189 141 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.4);
+}
+.nuit-bouton-or:hover {
+  filter: brightness(1.06);
+}
+.nuit-veille {
+  box-shadow: 0 0 0 1px rgb(226 203 155 / 0.35), 0 0 40px -12px rgb(226 203 155 / 0.45);
+}
+
+/* surfaces : la page est noire, les cartes à peine plus claires */
+[data-theme="nuit"] .bg-cream {
+  background-color: #0b0a08;
+}
+[data-theme="nuit"] :is(.bg-cream\/80, .bg-cream\/85, .bg-cream\/90) {
+  background-color: rgb(11 10 8 / 0.86);
+}
+[data-theme="nuit"] :is(.bg-cream\/50, .bg-cream\/60) {
+  background-color: rgb(255 255 255 / 0.035);
+}
+[data-theme="nuit"] .bg-white {
+  background-color: #15130f;
+}
+[data-theme="nuit"] :is(.bg-white\/70, .bg-white\/75, .bg-white\/85, .bg-white\/90, .bg-white\/95) {
+  background-color: rgb(21 19 15 / 0.88);
+}
+[data-theme="nuit"] :is(.bg-white\/40, .bg-white\/50) {
+  background-color: rgb(21 19 15 / 0.6);
+}
+[data-theme="nuit"] .hover\:bg-white:hover {
+  background-color: #1c1915;
+}
+[data-theme="nuit"] .ring-white {
+  --tw-ring-color: #0b0a08;
+}
+
+/* blocs foncés de la palette d'origine : surfaces chaudes, filet champagne */
+[data-theme="nuit"] .bg-forest-900 {
+  background-color: #12100c;
+}
+[data-theme="nuit"] .bg-forest-800 {
+  background-color: #1f1a12;
+  box-shadow: inset 0 0 0 1px rgb(226 203 155 / 0.16);
+}
+[data-theme="nuit"] :is(.bg-forest-700, .hover\:bg-forest-700:hover) {
+  background-color: #2a2318;
+}
+[data-theme="nuit"] .bg-forest-600 {
+  background-color: #3a3121;
+}
+[data-theme="nuit"] .bg-forest-500 {
+  background-color: #4a3f2c;
+}
+[data-theme="nuit"] .bg-clay-600 {
+  background-color: #b8553c;
+}
+
+/* boutons principaux : champagne */
+[data-theme="nuit"] [data-slot="button"].bg-forest-800,
+[data-theme="nuit"] [data-slot="button"].bg-gold-500 {
+  background: linear-gradient(135deg, #f1dfb6, #c6a468) !important;
+  color: #0b0a08 !important;
+  box-shadow: 0 12px 30px -14px rgb(214 189 141 / 0.6) !important;
+}
+[data-theme="nuit"] [data-slot="button"].bg-forest-800 svg {
+  color: #0b0a08 !important;
+}
+[data-theme="nuit"] [data-slot="button"] {
+  letter-spacing: 0.06em;
+  font-weight: 450;
+}
+
+/* cartes */
+[data-theme="nuit"] .c-carte {
+  border-color: rgb(241 233 218 / 0.08) !important;
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.025), transparent 40%);
+}
+[data-theme="nuit"] .c-puce {
+  letter-spacing: 0.04em;
+}
+[data-theme="nuit"] .c-photo-img {
+  filter: brightness(0.92) contrast(1.05);
+}
+
+/* pages sous le dock */
+[data-theme="nuit"] main .sticky.bottom-0 {
+  bottom: 96px;
+}
+
+/* panneaux */
+[data-theme="nuit"] :is([data-slot="sheet-content"], [data-slot="dialog-content"]) {
+  border-color: rgb(241 233 218 / 0.08) !important;
+}
+[data-theme="nuit"] :is([data-slot="sheet-overlay"], [data-slot="dialog-overlay"]) {
+  background-color: rgb(0 0 0 / 0.7) !important;
+  backdrop-filter: blur(6px);
+}
+
+/* carte de nuit */
+[data-theme="nuit"] .corvel-tiles {
+  filter: invert(1) hue-rotate(180deg) grayscale(0.7) sepia(0.25) brightness(0.72) contrast(1.12);
+}
+[data-theme="nuit"] .leaflet-container {
+  background: #121009;
+}
+[data-theme="nuit"] :is(.leaflet-control-zoom a, .leaflet-bar a) {
+  background: #16140f !important;
+  color: #eadbb8 !important;
+}
+[data-theme="nuit"] .leaflet-control-attribution {
+  background: rgb(11 10 8 / 0.7) !important;
+  color: #8f8674 !important;
+}
+[data-theme="nuit"] .leaflet-control-attribution a {
+  color: #afa592 !important;
+}
+[data-theme="nuit"] .leaflet-popup-content-wrapper,
+[data-theme="nuit"] .leaflet-popup-tip {
+  background: #16140f;
+  color: #f3ebdc;
+}
+
+/* l'IA au travail : la lumière remplace le scintillement */
+[data-theme="nuit"] .ai-shimmer::before {
+  background: conic-gradient(from var(--shimmer-angle), rgb(226 203 155 / 0.05), rgb(226 203 155 / 0.8) 80deg, rgb(226 203 155 / 0.05) 160deg, rgb(226 203 155 / 0.05) 360deg);
+}
+[data-theme="nuit"] .stream-caret::after {
+  background: #e2cb9b;
+  box-shadow: 0 0 10px rgb(226 203 155 / 0.8);
+}
+
+/* chiffres alignés (Cormorant a des chiffres elzéviriens par défaut) */
+[data-theme="nuit"] :is(.font-display, .tabular, h1, h2, h3, button) {
+  font-variant-numeric: lining-nums;
+}
