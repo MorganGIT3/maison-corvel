@@ -73,7 +73,7 @@ export function CourrierSheet({ client, bien, ouvert, surFermer }: { client: Cli
     <Sheet open={ouvert} onOpenChange={(o) => !o && surFermer()}>
       <SheetContent
         side={ordinateur ? "right" : "bottom"}
-        className={cn("gap-0 border-0 bg-cream p-0", ordinateur ? "w-[560px] max-w-[560px] sm:max-w-[560px]" : "h-[96dvh] rounded-t-[28px]")}
+        className={cn("gap-0 border-0 bg-cream p-0", ordinateur ? "w-[560px] max-w-[560px] sm:max-w-[560px]" : "h-[96dvh] rounded-t-panneau")}
       >
         <SheetTitle className="sr-only">Courrier pour {client.nom_affiche}</SheetTitle>
         <div className="flex h-full flex-col">
@@ -140,7 +140,7 @@ export function CourrierSheet({ client, bien, ouvert, surFermer }: { client: Cli
           </div>
           <div className="border-t border-sand-200 bg-white/70 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur">
             <div className="flex gap-2">
-              <Button variant="outline" disabled={phase !== "pret" || pdf !== ""} onClick={() => produire(true)} className="h-12 flex-1 rounded-2xl border-sand-300 bg-white">
+              <Button variant="outline" disabled={phase !== "pret" || pdf !== ""} onClick={() => produire(true)} className="c-carte h-12 flex-1 rounded-2xl border-sand-300 bg-white">
                 <Printer className="size-4" /> Imprimer
               </Button>
               <Button disabled={phase !== "pret" || pdf !== ""} onClick={() => produire(false)} className="h-12 flex-[1.4] rounded-2xl bg-forest-800 hover:bg-forest-700">

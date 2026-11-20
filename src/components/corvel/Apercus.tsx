@@ -10,11 +10,11 @@ import { Monogramme } from "@/components/brand/Logo";
 export function CadreTelephone({ children, className, sombre = false }: { children: ReactNode; className?: string; sombre?: boolean }) {
   return (
     <div className={cn("relative mx-auto w-[292px] sm:w-[318px]", className)}>
-      <div className="relative aspect-[9/19.3] rounded-[3.1rem] bg-[#121212] p-[9px] shadow-[0_40px_80px_-30px_rgb(31_58_46/0.55),0_0_0_1.5px_rgb(255_255_255/0.06)_inset]">
+      <div className="relative aspect-[9/19.3] garder-arrondi rounded-[3.1rem] bg-[#121212] p-[9px] shadow-[0_40px_80px_-30px_rgb(31_58_46/0.55),0_0_0_1.5px_rgb(255_255_255/0.06)_inset]">
         <span className="absolute top-[22%] -left-[3px] h-14 w-[3px] rounded-l bg-[#0b0b0b]" />
         <span className="absolute top-[33%] -left-[3px] h-14 w-[3px] rounded-l bg-[#0b0b0b]" />
         <span className="absolute top-[27%] -right-[3px] h-20 w-[3px] rounded-r bg-[#0b0b0b]" />
-        <div className={cn("relative h-full overflow-hidden rounded-[2.45rem]", sombre ? "bg-black" : "bg-white")}>
+        <div className={cn("relative h-full overflow-hidden garder-arrondi rounded-[2.45rem]", sombre ? "bg-black" : "bg-white")}>
           <div className={cn("absolute inset-x-0 top-0 z-20 flex h-11 items-center justify-between px-7 text-[13px] font-semibold", sombre ? "text-white" : "text-black")}>
             <span className="tabular">9:41</span>
             <span className="flex items-center gap-1">

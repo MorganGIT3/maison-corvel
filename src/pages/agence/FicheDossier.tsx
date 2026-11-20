@@ -26,11 +26,11 @@ function CartePiece({ piece, enLecture, revelee, index }: { piece: Piece; enLect
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.06, duration: 0.35, ease: EASE }}
       id={`piece-${piece.id}`}
-      className={cn("relative scroll-mt-24 rounded-[24px]", enLecture && "ai-shimmer")}
+      className={cn("relative scroll-mt-24 rounded-panneau", enLecture && "ai-shimmer")}
     >
       <div
         className={cn(
-          "relative flex gap-3.5 rounded-[24px] border bg-white p-3.5 shadow-soft transition-colors duration-500",
+          "relative flex gap-3.5 rounded-panneau border bg-white p-3.5 shadow-soft transition-colors duration-500",
           alerte ? "border-clay-300 bg-gradient-to-br from-clay-50 to-white" : "border-sand-200/80",
         )}
       >
@@ -212,7 +212,7 @@ export default function FicheDossier() {
       </div>
 
       {bien && (
-        <div className="mt-5 flex items-center gap-3 rounded-3xl border border-sand-200/80 bg-white p-2.5 pr-4 shadow-soft">
+        <div className="c-carte mt-5 flex items-center gap-3 rounded-3xl border border-sand-200/80 bg-white p-2.5 pr-4 shadow-soft">
           <PhotoBien code={bien.photos[0]} className="size-16 shrink-0 rounded-2xl" tailles="64px" />
           <div className="min-w-0 flex-1">
             <div className="truncate font-display text-[16.5px] text-forest-900">{bien.titre}</div>
@@ -246,7 +246,7 @@ export default function FicheDossier() {
 
       {(phase === "synthese" || phase === "fin") && (
         <motion.div id="synthese-dossier" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: EASE }} className="mt-6 scroll-mt-24">
-          <IAEnTravail actif={phase === "synthese"} className="rounded-[28px]">
+          <IAEnTravail actif={phase === "synthese"} className="rounded-panneau">
             <Carte className="p-5 sm:p-6">
               <div className="flex items-center gap-2 text-[11.5px] font-semibold tracking-[0.14em] text-gold-700 uppercase">
                 <Sparkles className="size-3.5" /> L'avis de l'IA sur les documents

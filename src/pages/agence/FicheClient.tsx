@@ -142,7 +142,7 @@ export default function FicheClient() {
                     <Button onClick={() => setCourrier(true)} className="h-11 rounded-2xl bg-forest-800 px-4 hover:bg-forest-700">
                       <Mailbox className="size-4" /> Préparer un courrier à la place
                     </Button>
-                    <Button variant="outline" onClick={() => setQr(true)} className="h-11 rounded-2xl border-sand-300 bg-white">
+                    <Button variant="outline" onClick={() => setQr(true)} className="c-carte h-11 rounded-2xl border-sand-300 bg-white">
                       <QrCode className="size-4" /> Demander son accord
                     </Button>
                   </div>
@@ -196,7 +196,7 @@ export default function FicheClient() {
               })}
             </div>
             {preuves.length > 0 && (
-              <details className="group mt-4 rounded-2xl border border-sand-200 bg-white">
+              <details className="c-carte group mt-4 rounded-2xl border border-sand-200 bg-white">
                 <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-[13.5px] font-semibold text-forest-900">
                   <span className="inline-flex items-center gap-2">
                     <ShieldCheck className="size-4 text-forest-600" /> Preuves conservées ({preuves.length})
@@ -257,7 +257,7 @@ export default function FicheClient() {
           </Carte>
 
           {bien && (
-            <Link to={`/biens/${bien.id}`} className="group block overflow-hidden rounded-3xl border border-sand-200/80 bg-white shadow-soft">
+            <Link to={`/biens/${bien.id}`} className="c-carte group block overflow-hidden rounded-3xl border border-sand-200/80 bg-white shadow-soft">
               <PhotoBien code={bien.photos[0]} className="aspect-[16/8]" tailles="480px" />
               <div className="flex items-center justify-between gap-3 p-4">
                 <div className="min-w-0">

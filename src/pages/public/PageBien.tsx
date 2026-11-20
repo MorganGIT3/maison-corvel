@@ -79,7 +79,7 @@ export default function PageBien() {
       <div className="mx-auto max-w-5xl pb-32">
         {/* Galerie */}
         <div className="relative sm:px-6 sm:pt-6">
-          <div className="relative aspect-[4/3.4] overflow-hidden bg-sand-200 sm:aspect-[16/9] sm:rounded-[28px]">
+          <div className="relative aspect-[4/3.4] overflow-hidden bg-sand-200 sm:aspect-[16/9] sm:rounded-panneau">
             <AnimatePresence initial={false} mode="popLayout">
               <motion.div
                 key={photo}
@@ -130,7 +130,7 @@ export default function PageBien() {
           </div>
 
           {correspondance && (
-            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.5, ease: EASE }} className="mt-6 rounded-[24px] border border-gold-300/70 bg-gradient-to-br from-gold-50 to-white p-5 shadow-glow">
+            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.5, ease: EASE }} className="mt-6 rounded-panneau border border-gold-300/70 bg-gradient-to-br from-gold-50 to-white p-5 shadow-glow">
               <div className="flex items-center gap-2 text-[11.5px] font-semibold tracking-[0.14em] text-gold-700 uppercase">
                 <Sparkles className="size-3.5" /> Pourquoi ce bien pour vous{acheteur ? `, ${acheteur.prenom}` : ""}
               </div>
@@ -147,7 +147,7 @@ export default function PageBien() {
             ))}
           </div>
 
-          <div className="mt-7 h-[300px] overflow-hidden rounded-[24px] border border-sand-200">
+          <div className="mt-7 h-[300px] overflow-hidden rounded-panneau border border-sand-200">
             <Suspense fallback={<div className="size-full animate-pulse bg-sand-100" />}>
               <CartePoint lat={b.lat} lng={b.lng} label={prixCourt(b.prix)} lieux={lieux} />
             </Suspense>
@@ -156,7 +156,7 @@ export default function PageBien() {
             <MapPin className="size-3.5" /> {b.adresse.replace(/^\d+\s*/, "")}, {b.quartier}
           </div>
 
-          <div className="mt-7 flex items-center gap-3 rounded-3xl border border-sand-200 bg-white p-4">
+          <div className="c-carte mt-7 flex items-center gap-3 rounded-3xl border border-sand-200 bg-white p-4">
             <AvatarInitiales prenom={agent.prenom} nom={agent.nom} couleur={agent.couleur} taille="lg" />
             <div className="min-w-0 flex-1">
               <div className="font-display text-[18px] text-forest-900">
@@ -185,7 +185,7 @@ export default function PageBien() {
       </div>
 
       <Sheet open={visite} onOpenChange={setVisite}>
-        <SheetContent side="bottom" className="mx-auto max-h-[92dvh] max-w-xl gap-0 overflow-y-auto rounded-t-[28px] border-0 bg-cream px-5 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+        <SheetContent side="bottom" className="mx-auto max-h-[92dvh] max-w-xl gap-0 overflow-y-auto rounded-t-panneau border-0 bg-cream px-5 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
           <SheetTitle className="sr-only">Réserver une visite</SheetTitle>
           <div className="mx-auto mb-4 h-1.5 w-10 rounded-full bg-sand-300" />
           {etape === "ok" && creneau ? (

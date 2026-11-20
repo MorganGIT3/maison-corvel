@@ -76,7 +76,7 @@ export function PanneauChat({ surFermer, plein = false }: { surFermer?: () => vo
   const reserve = conv?.statut === "rdv_pris";
 
   return (
-    <div className={cn("flex h-full flex-col overflow-hidden bg-cream", !plein && "rounded-[28px] shadow-[0_30px_80px_-30px_rgb(14_28_22/0.55)] ring-1 ring-black/5")}>
+    <div className={cn("flex h-full flex-col overflow-hidden bg-cream", !plein && "rounded-panneau shadow-[0_30px_80px_-30px_rgb(14_28_22/0.55)] ring-1 ring-black/5")}>
       <div className="flex items-center gap-3 bg-forest-800 px-4 pt-[max(0.9rem,env(safe-area-inset-top))] pb-3.5 text-cream">
         <div className="relative">
           <Monogramme taille={40} />
@@ -123,7 +123,7 @@ export function PanneauChat({ surFermer, plein = false }: { surFermer?: () => vo
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.1 + i * 0.1 }}
                       onClick={() => envoyer(`Je veux visiter « ${b.titre} »`)}
-                      className="w-[210px] shrink-0 snap-start overflow-hidden rounded-2xl border border-sand-200 bg-white text-left shadow-soft"
+                      className="c-carte w-[210px] shrink-0 snap-start overflow-hidden rounded-2xl border border-sand-200 bg-white text-left shadow-soft"
                     >
                       <PhotoBien code={b.photos[0]} className="aspect-[16/10]" tailles="210px" />
                       <div className="p-2.5">

@@ -74,7 +74,7 @@ export default function Clients() {
             <motion.li key={c.id} variants={elementVariants}>
               <Link
                 to={c.role === "acheteur" ? `/clients/${c.id}` : `/clients/${c.id}`}
-                className="group flex items-center gap-3 rounded-3xl border border-sand-200/80 bg-white p-3.5 shadow-soft transition hover:shadow-lift"
+                className="c-carte group flex items-center gap-3 rounded-3xl border border-sand-200/80 bg-white p-3.5 shadow-soft transition hover:shadow-lift"
               >
                 <AvatarClient nom={c.nom_affiche} taille="lg" />
                 <div className="min-w-0 flex-1">

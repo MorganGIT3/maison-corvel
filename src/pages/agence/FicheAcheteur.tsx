@@ -73,7 +73,7 @@ function CarteCorrespondance({
       exit={{ opacity: 0, scale: 0.96 }}
       transition={{ delay: delai, duration: 0.5, ease: EASE }}
       className={cn(
-        "group overflow-hidden rounded-[26px] border bg-white shadow-soft transition-shadow hover:shadow-lift",
+        "group overflow-hidden rounded-panneau border bg-white shadow-soft transition-shadow hover:shadow-lift",
         index === 0 ? "border-gold-300/70 ring-1 ring-gold-200/60" : "border-sand-200/80",
       )}
     >
@@ -311,7 +311,7 @@ export default function FicheAcheteur() {
           variant="outline"
           onClick={() => setRelance((n) => n + 1)}
           disabled={phase === "analyse"}
-          className="h-11 rounded-2xl border-sand-300 bg-white px-4 text-[14px]"
+          className="c-carte h-11 rounded-2xl border-sand-300 bg-white px-4 text-[14px]"
         >
           <RefreshCw className={cn("size-4", phase === "analyse" && "animate-spin")} /> Relancer la recherche
         </Button>
@@ -320,8 +320,8 @@ export default function FicheAcheteur() {
       <AnimatePresence mode="wait">
         {phase === "analyse" ? (
           <motion.div key="analyse" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.25 }}>
-            <IAEnTravail actif className="rounded-[26px]">
-              <div className="rounded-[26px] bg-white p-5 sm:p-6">
+            <IAEnTravail actif className="rounded-panneau">
+              <div className="rounded-panneau bg-white p-5 sm:p-6">
                 <div className="flex items-center gap-3">
                   <span className="grid size-11 place-items-center rounded-2xl bg-forest-800 text-gold-300">
                     <Sparkles className="size-5" />
@@ -379,7 +379,7 @@ export default function FicheAcheteur() {
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: visibles.length * 0.14 + 0.3 }} className="mt-6">
                 <button
                   onClick={() => setTout((v) => !v)}
-                  className="flex w-full items-center justify-between rounded-2xl border border-sand-200 bg-white px-4 py-3 text-left text-[14px] text-sand-700 transition hover:border-sand-300"
+                  className="c-carte flex w-full items-center justify-between rounded-2xl border border-sand-200 bg-white px-4 py-3 text-left text-[14px] text-sand-700 transition hover:border-sand-300"
                 >
                   <span>
                     {autres.length} autres biens analysés <span className="text-sand-500">· moins adaptés</span>
@@ -392,7 +392,7 @@ export default function FicheAcheteur() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      className="mt-2 divide-y divide-sand-200 overflow-hidden rounded-2xl border border-sand-200 bg-white"
+                      className="c-carte mt-2 divide-y divide-sand-200 overflow-hidden rounded-2xl border border-sand-200 bg-white"
                     >
                       {autres.map((c) => (
                         <li key={c.id} className="flex items-center gap-3 p-3">

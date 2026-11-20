@@ -101,7 +101,7 @@ export default function Accords() {
           { i: MicVocal, t: "Retrait en un clic ou à l'oral", d: "Lien dans chaque message, ou noté par l'agent au téléphone." },
           { i: Archive, t: "Preuve gardée 3 ans", d: "Texte affiché, version, date, heure, canal et support." },
         ].map(({ i: I, t, d }) => (
-          <div key={t} className="rounded-3xl border border-sand-200/80 bg-white p-4">
+          <div key={t} className="c-carte rounded-3xl border border-sand-200/80 bg-white p-4">
             <I className="size-5 text-gold-700" />
             <div className="mt-2.5 font-display text-[17px] text-forest-900">{t}</div>
             <p className="mt-1 text-[13px] leading-relaxed text-sand-600">{d}</p>
@@ -184,7 +184,7 @@ export default function Accords() {
               {preuve.retrait_note && <p className="rounded-xl bg-clay-50 p-3 text-[13px] text-clay-700">Note de l'agent : « {preuve.retrait_note} »</p>}
               <div>
                 <div className="mb-1.5 text-[11px] font-semibold tracking-[0.06em] text-sand-500 uppercase">Texte exact affiché</div>
-                <p className="rounded-2xl border border-sand-200 bg-white p-3.5 text-[13px] leading-relaxed text-forest-950 italic">« {preuve.texte} »</p>
+                <p className="c-carte rounded-2xl border border-sand-200 bg-white p-3.5 text-[13px] leading-relaxed text-forest-950 italic">« {preuve.texte} »</p>
               </div>
               {preuve.statut === "accorde" && etatDe(preuve) !== "expires" && (
                 <Button

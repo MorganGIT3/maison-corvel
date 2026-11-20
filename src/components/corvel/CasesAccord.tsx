@@ -10,7 +10,7 @@ export function CasesAccord({ agence, valeur, surChange, className }: { agence: 
   const t = agence.textes_accord;
   const basculer = (c: Canal) => surChange(valeur.includes(c) ? valeur.filter((x) => x !== c) : [...valeur, c]);
   return (
-    <div className={cn("rounded-3xl border border-sand-200 bg-white p-4 sm:p-5", className)}>
+    <div className={cn("c-carte rounded-3xl border border-sand-200 bg-white p-4 sm:p-5", className)}>
       <p className="text-[13.5px] leading-relaxed text-sand-700">{t.intro}</p>
       <div className="mt-3.5 space-y-2">
         {(["telephone", "sms", "email"] as Canal[]).map((c) => {

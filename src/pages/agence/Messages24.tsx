@@ -57,7 +57,7 @@ function Detail({ c }: { c: Conversation }) {
             <div className={cn("mt-1 text-[14px] font-medium", v ? "text-forest-900" : "text-sand-400")}>{v ?? "Pas encore demandé"}</div>
           </div>
         ))}
-        <div className="rounded-2xl border border-sand-200 bg-white p-3">
+        <div className="c-carte rounded-2xl border border-sand-200 bg-white p-3">
           <div className="flex items-center gap-1.5 text-[11.5px] font-semibold tracking-[0.06em] text-sand-500 uppercase">
             <ShieldCheck className="size-3.5" /> Accord
           </div>
@@ -115,7 +115,7 @@ export default function Messages24() {
                 <ExternalLink className="size-4" /> Tester le widget
               </a>
             </Button>
-            <Button variant="outline" onClick={() => setCode(true)} className="h-11 rounded-2xl border-sand-300 bg-white">
+            <Button variant="outline" onClick={() => setCode(true)} className="c-carte h-11 rounded-2xl border-sand-300 bg-white">
               <Code className="size-4" /> Intégrer
             </Button>
           </>
@@ -148,7 +148,7 @@ export default function Messages24() {
                     setSelection(c.id);
                     if (!ordinateur) setMobile(true);
                   }}
-                  className={cn("w-full rounded-3xl border bg-white p-3.5 text-left shadow-soft transition hover:shadow-lift", actif ? "border-forest-800/25 ring-2 ring-forest-800/10" : "border-sand-200/80")}
+                  className={cn("c-carte w-full rounded-3xl border bg-white p-3.5 text-left shadow-soft transition hover:shadow-lift", actif ? "border-forest-800/25 ring-2 ring-forest-800/10" : "border-sand-200/80")}
                 >
                   <div className="flex items-center gap-3">
                     <span className="grid size-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-gold-400 to-gold-600 font-display text-[16px] text-white">{(c.prenom ?? "?").charAt(0)}</span>
@@ -190,7 +190,7 @@ export default function Messages24() {
 
       {!ordinateur && (
         <Sheet open={mobile && Boolean(courante)} onOpenChange={setMobile}>
-          <SheetContent side="bottom" className="h-[92dvh] gap-0 overflow-y-auto rounded-t-[28px] border-0 bg-cream px-4 pt-5 pb-8">
+          <SheetContent side="bottom" className="h-[92dvh] gap-0 overflow-y-auto rounded-t-panneau border-0 bg-cream px-4 pt-5 pb-8">
             <SheetTitle className="sr-only">Conversation</SheetTitle>
             <div className="mx-auto mb-4 h-1.5 w-10 rounded-full bg-sand-300" />
             {courante && (

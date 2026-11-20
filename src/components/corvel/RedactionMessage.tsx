@@ -113,7 +113,7 @@ export function RedactionMessage({
         side={ordinateur ? "right" : "bottom"}
         className={cn(
           "gap-0 border-0 bg-cream p-0",
-          ordinateur ? "w-[520px] max-w-[520px] sm:max-w-[520px]" : "h-[94dvh] rounded-t-[28px]",
+          ordinateur ? "w-[520px] max-w-[520px] sm:max-w-[520px]" : "h-[94dvh] rounded-t-panneau",
         )}
       >
         <SheetTitle className="sr-only">Message pour {acheteur.nom_affiche}</SheetTitle>
@@ -160,7 +160,7 @@ export function RedactionMessage({
             </div>
 
             <motion.div variants={variantesEnvol} animate={phase === "envoi" || phase === "envoye" ? "envol" : "repos"}>
-              <IAEnTravail actif={phase === "reflexion" || phase === "ecriture"} className="mx-auto w-fit rounded-[3.1rem]">
+              <IAEnTravail actif={phase === "reflexion" || phase === "ecriture"} className="mx-auto w-fit garder-arrondi rounded-[3.1rem]">
                 <CadreTelephone>
                   {phase === "reflexion" ? (
                     <div className="space-y-3 p-5">
@@ -202,7 +202,7 @@ export function RedactionMessage({
                   Accord vérifié : {canaux.map((c) => (c === "email" ? "e-mail" : "SMS")).join(" et ")} · donné par {acheteur.prenom}
                 </div>
                 <div className="flex gap-2">
-                  <Button asChild variant="outline" className="h-12 flex-1 rounded-2xl border-sand-300 bg-white text-[14.5px]">
+                  <Button asChild variant="outline" className="c-carte h-12 flex-1 rounded-2xl border-sand-300 bg-white text-[14.5px]">
                     <Link to="/validation" onClick={surFermer}>
                       <ListChecks className="size-4" /> File de validation
                     </Link>

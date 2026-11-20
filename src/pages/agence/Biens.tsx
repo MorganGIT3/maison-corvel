@@ -48,7 +48,7 @@ export function CarteBien({ b, index }: { b: Bien; index: number }) {
       exit={{ opacity: 0, scale: 0.97 }}
       transition={{ delay: Math.min(index, 8) * 0.05, duration: 0.4, ease: EASE }}
     >
-      <Link to={`/biens/${b.id}`} className="group block overflow-hidden rounded-[26px] border border-sand-200/80 bg-white shadow-soft transition hover:shadow-lift">
+      <Link to={`/biens/${b.id}`} className="c-carte group block overflow-hidden rounded-panneau border border-sand-200/80 bg-white shadow-soft transition hover:shadow-lift">
         <PhotoBien code={b.photos[0]} className="aspect-[4/3]" tailles="(max-width: 768px) 100vw, 400px">
           <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
           <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">

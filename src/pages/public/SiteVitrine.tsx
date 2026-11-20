@@ -16,7 +16,7 @@ export default function SiteVitrine() {
   return (
     <PublicShell>
       <section className="relative mx-auto max-w-6xl px-4 pt-4 sm:px-6 sm:pt-6">
-        <div className="relative overflow-hidden rounded-[32px] bg-forest-900">
+        <div className="relative overflow-hidden rounded-panneau bg-forest-900">
           <motion.img
             src={urlPhoto("R6", 1800)}
             alt="Rennes, parc et Parlement"
@@ -63,7 +63,7 @@ export default function SiteVitrine() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: k * 0.08, duration: 0.45 }}
-              className="rounded-3xl border border-sand-200/80 bg-white p-5 shadow-soft"
+              className="c-carte rounded-3xl border border-sand-200/80 bg-white p-5 shadow-soft"
             >
               <span className="grid size-11 place-items-center rounded-2xl bg-forest-800 text-gold-300">
                 <I className="size-5" />
@@ -85,7 +85,7 @@ export default function SiteVitrine() {
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {vitrine.map((b, i) => (
             <motion.div key={b.id} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-40px" }} transition={{ delay: (i % 3) * 0.08, duration: 0.45 }}>
-              <Link to={`/b/${b.id}`} className="group block overflow-hidden rounded-[26px] border border-sand-200/80 bg-white shadow-soft transition hover:shadow-lift">
+              <Link to={`/b/${b.id}`} className="c-carte group block overflow-hidden rounded-panneau border border-sand-200/80 bg-white shadow-soft transition hover:shadow-lift">
                 <PhotoBien code={b.photos[0]} className="aspect-[4/3]" tailles="(max-width: 640px) 100vw, 400px">
                   <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
                   <div className="absolute bottom-3 left-3.5 font-display text-[24px] text-white tabular drop-shadow">{prix(b.prix)}</div>
@@ -103,7 +103,7 @@ export default function SiteVitrine() {
       </section>
 
       <section className="mx-auto mt-16 max-w-6xl px-4 sm:px-6">
-        <div className="grid grid-cols-1 items-center gap-6 rounded-[32px] bg-forest-800 p-6 text-cream sm:p-10 lg:grid-cols-[1.2fr_1fr]">
+        <div className="grid grid-cols-1 items-center gap-6 rounded-panneau bg-forest-800 p-6 text-cream sm:p-10 lg:grid-cols-[1.2fr_1fr]">
           <div>
             <div className="text-[12px] font-semibold tracking-[0.18em] text-gold-300 uppercase">L'équipe</div>
             <h2 className="mt-2 text-[30px] leading-tight font-light sm:text-[40px]">Quatre conseillers, un seul quartier : le vôtre.</h2>

@@ -104,7 +104,7 @@ export function ArriveeBien({ ouvert, surFermer }: { ouvert: boolean; surFermer:
     <Sheet open={ouvert} onOpenChange={(o) => !o && surFermer()}>
       <SheetContent
         side={ordinateur ? "right" : "bottom"}
-        className={cn("gap-0 border-0 bg-cream p-0", ordinateur ? "w-[560px] max-w-[560px] sm:max-w-[560px]" : "h-[96dvh] rounded-t-[28px]")}
+        className={cn("gap-0 border-0 bg-cream p-0", ordinateur ? "w-[560px] max-w-[560px] sm:max-w-[560px]" : "h-[96dvh] rounded-t-panneau")}
       >
         <SheetTitle className="sr-only">Nouveau bien</SheetTitle>
         <div className="flex h-full flex-col">
@@ -138,7 +138,7 @@ export function ArriveeBien({ ouvert, surFermer }: { ouvert: boolean; surFermer:
                 initial={{ opacity: 0, y: -40, scale: 0.94 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{ type: "spring", stiffness: 260, damping: 24 }}
-                className="overflow-hidden rounded-[24px] border border-sand-200 bg-white shadow-lift"
+                className="c-carte overflow-hidden rounded-panneau border border-sand-200 bg-white shadow-lift"
               >
                 <PhotoBien code={bien.photos[0]} className="aspect-[16/9]" tailles="560px" priorite>
                   <div className="absolute inset-0 bg-gradient-to-t from-forest-950/80 via-transparent to-transparent" />
@@ -162,8 +162,8 @@ export function ArriveeBien({ ouvert, surFermer }: { ouvert: boolean; surFermer:
             )}
 
             {resultats.length > 0 && (etape === "comparaison" || etape === "trouve") && (
-              <IAEnTravail actif={etape === "comparaison"} className="rounded-[24px]">
-                <div className="rounded-[24px] bg-white p-4">
+              <IAEnTravail actif={etape === "comparaison"} className="rounded-panneau">
+                <div className="rounded-panneau bg-white p-4">
                   <div className="grid grid-cols-4 gap-x-2 gap-y-3 sm:grid-cols-6">
                     {resultats.map((r, i) => {
                       const visible = i < reveles;
@@ -194,7 +194,7 @@ export function ArriveeBien({ ouvert, surFermer }: { ouvert: boolean; surFermer:
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, ease: EASE }}
-                className="rounded-[24px] border border-gold-300/70 bg-gradient-to-br from-gold-50 to-white p-4 shadow-glow"
+                className="rounded-panneau border border-gold-300/70 bg-gradient-to-br from-gold-50 to-white p-4 shadow-glow"
               >
                 <div className="flex items-center gap-3">
                   <AvatarClient nom={meilleur.acheteur.nom_affiche} taille="lg" />
@@ -212,7 +212,7 @@ export function ArriveeBien({ ouvert, surFermer }: { ouvert: boolean; surFermer:
 
             {(etape === "redaction" || etape === "pret") && bien && meilleur && (
               <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: EASE }}>
-                <IAEnTravail actif={etape === "redaction"} className="mx-auto w-fit rounded-[3.1rem]">
+                <IAEnTravail actif={etape === "redaction"} className="mx-auto w-fit garder-arrondi rounded-[3.1rem]">
                   <CadreTelephone>
                     <ApercuEmail
                       objet={objet || " "}
@@ -238,7 +238,7 @@ export function ArriveeBien({ ouvert, surFermer }: { ouvert: boolean; surFermer:
                     surFermer();
                     navigate(`/acheteurs/${meilleur.acheteur.id}`);
                   }}
-                  className="h-12 flex-1 rounded-2xl border-sand-300 bg-white"
+                  className="c-carte h-12 flex-1 rounded-2xl border-sand-300 bg-white"
                 >
                   Voir la fiche <ArrowRight className="size-4" />
                 </Button>

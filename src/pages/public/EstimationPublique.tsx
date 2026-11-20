@@ -141,7 +141,7 @@ export default function EstimationPublique() {
               Notre IA compare votre bien aux ventes réellement signées autour de chez vous (données publiques DVF), puis vous donne une fourchette argumentée.
             </p>
 
-            <div className="mt-6 rounded-[28px] border border-sand-200/80 bg-white p-4 shadow-soft sm:p-5">
+            <div className="c-carte mt-6 rounded-panneau border border-sand-200/80 bg-white p-4 shadow-soft sm:p-5">
               <label className="text-[12px] font-semibold tracking-[0.08em] text-sand-500 uppercase">Adresse du bien</label>
               <div className="relative mt-1.5">
                 <MapPin className="pointer-events-none absolute top-1/2 left-3.5 size-[18px] -translate-y-1/2 text-forest-700" />
@@ -164,7 +164,7 @@ export default function EstimationPublique() {
                       initial={{ opacity: 0, y: -4 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -4 }}
-                      className="absolute inset-x-0 top-full z-40 mt-1.5 overflow-hidden rounded-2xl border border-sand-200 bg-white shadow-lift"
+                      className="c-carte absolute inset-x-0 top-full z-40 mt-1.5 overflow-hidden rounded-2xl border border-sand-200 bg-white shadow-lift"
                     >
                       {resultats.map((r) => (
                         <li key={r.label}>
@@ -282,7 +282,7 @@ export default function EstimationPublique() {
 
           {/* Carte */}
           <div ref={refCarte} className="scroll-mt-20 [grid-area:carte] lg:sticky lg:top-24 lg:self-start">
-            <div className="relative h-[360px] overflow-hidden rounded-[28px] border border-sand-200/80 bg-sand-100 shadow-soft sm:h-[440px] lg:h-[calc(100dvh-8rem)]">
+            <div className="relative h-[360px] overflow-hidden rounded-panneau border border-sand-200/80 bg-sand-100 shadow-soft sm:h-[440px] lg:h-[calc(100dvh-8rem)]">
               <Suspense fallback={<div className="size-full animate-pulse bg-sand-100" />}>
                 <CarteEstimation cible={phase === "saisie" || !adresse ? null : [adresse.lat, adresse.lng]} ventes={proches} allumees={phase === "saisie" ? 0 : allumees} retenues={retenues} />
               </Suspense>
@@ -329,8 +329,8 @@ export default function EstimationPublique() {
             <AnimatePresence>
               {phase === "analyse" && (
                 <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                  <IAEnTravail actif className="rounded-[28px]">
-                    <div className="rounded-[28px] bg-white p-6">
+                  <IAEnTravail actif className="rounded-panneau">
+                    <div className="rounded-panneau bg-white p-6">
                       <div className="h-4 w-40 animate-pulse rounded-full bg-sand-200" />
                       <div className="mt-4 h-10 w-64 animate-pulse rounded-2xl bg-sand-200" />
                       <div className="mt-4 h-3 w-full animate-pulse rounded-full bg-sand-100" />
@@ -342,7 +342,7 @@ export default function EstimationPublique() {
             </AnimatePresence>
             {phase === "resultat" && resultat && (
               <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: EASE }}>
-                <div className="relative overflow-hidden rounded-[28px] bg-forest-800 p-6 text-cream shadow-[0_30px_60px_-30px_rgb(14_28_22/0.75)] sm:p-7">
+                <div className="relative overflow-hidden rounded-panneau bg-forest-800 p-6 text-cream shadow-[0_30px_60px_-30px_rgb(14_28_22/0.75)] sm:p-7">
                   <div className="pointer-events-none absolute -top-20 -right-10 size-64 rounded-full bg-gold-500/25 blur-3xl" />
                   <div className="relative">
                     <div className="flex items-center justify-between gap-2">
@@ -366,7 +366,7 @@ export default function EstimationPublique() {
                   </div>
                 </div>
 
-                <div className="mt-4 rounded-[28px] border border-sand-200/80 bg-white p-5 shadow-soft">
+                <div className="c-carte mt-4 rounded-panneau border border-sand-200/80 bg-white p-5 shadow-soft">
                   <div className="flex items-center gap-2 text-[11.5px] font-semibold tracking-[0.14em] text-gold-700 uppercase">
                     <Sparkles className="size-3.5" /> L'analyse de l'IA
                   </div>
@@ -385,7 +385,7 @@ export default function EstimationPublique() {
                         initial={{ opacity: 0, x: -12 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: 0.3 + i * 0.07 }}
-                        className="flex items-center gap-3 rounded-2xl border border-sand-200/80 bg-white p-3"
+                        className="c-carte flex items-center gap-3 rounded-2xl border border-sand-200/80 bg-white p-3"
                       >
                         <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-gold-100 font-display text-[15px] text-gold-800">{i + 1}</span>
                         <div className="min-w-0 flex-1">

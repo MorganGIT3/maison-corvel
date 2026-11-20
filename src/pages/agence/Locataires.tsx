@@ -74,7 +74,7 @@ function DeposerDossier({ ouvert, surFermer }: { ouvert: boolean; surFermer: () 
 
   return (
     <Sheet open={ouvert} onOpenChange={(o) => !o && surFermer()}>
-      <SheetContent side={ordinateur ? "right" : "bottom"} className={cn("gap-0 border-0 bg-cream p-0", ordinateur ? "w-[520px] max-w-[520px] sm:max-w-[520px]" : "h-[94dvh] rounded-t-[28px]")}>
+      <SheetContent side={ordinateur ? "right" : "bottom"} className={cn("gap-0 border-0 bg-cream p-0", ordinateur ? "w-[520px] max-w-[520px] sm:max-w-[520px]" : "h-[94dvh] rounded-t-panneau")}>
         <SheetTitle className="sr-only">Déposer un dossier</SheetTitle>
         <div className="flex h-full flex-col">
           <div className="border-b border-sand-200 px-5 pt-5 pb-4">
@@ -92,7 +92,7 @@ function DeposerDossier({ ouvert, surFermer }: { ouvert: boolean; surFermer: () 
                 <button
                   key={b.id}
                   onClick={() => setBienId(b.id)}
-                  className={cn("w-[150px] shrink-0 snap-start overflow-hidden rounded-2xl border bg-white text-left transition", bienId === b.id ? "border-forest-800 ring-2 ring-forest-800/15" : "border-sand-200")}
+                  className={cn("c-carte w-[150px] shrink-0 snap-start overflow-hidden rounded-2xl border bg-white text-left transition", bienId === b.id ? "border-forest-800 ring-2 ring-forest-800/15" : "border-sand-200")}
                 >
                   <PhotoBien code={b.photos[0]} className="aspect-[16/10]" tailles="150px" />
                   <div className="p-2">
@@ -103,17 +103,17 @@ function DeposerDossier({ ouvert, surFermer }: { ouvert: boolean; surFermer: () 
               ))}
             </div>
 
-            <div className="rounded-3xl border-2 border-dashed border-sand-300 bg-white/70 p-5 text-center">
+            <div className="c-carte rounded-3xl border-2 border-dashed border-sand-300 bg-white/70 p-5 text-center">
               <span className="mx-auto grid size-12 place-items-center rounded-2xl bg-forest-50 text-forest-700">
                 <Upload className="size-5" />
               </span>
               <p className="mt-3 font-display text-[18px] text-forest-900">Fiches de paie, avis d'imposition, contrat</p>
               <p className="mt-1 text-[13px] text-sand-600">PDF ou photos. L'IA vérifie que tout concorde.</p>
               <div className="mt-4 grid grid-cols-2 gap-2">
-                <Button variant="outline" onClick={() => photo.current?.click()} className="h-12 rounded-2xl border-sand-300 bg-white">
+                <Button variant="outline" onClick={() => photo.current?.click()} className="c-carte h-12 rounded-2xl border-sand-300 bg-white">
                   <Camera className="size-4" /> Prendre en photo
                 </Button>
-                <Button variant="outline" onClick={() => fichier.current?.click()} className="h-12 rounded-2xl border-sand-300 bg-white">
+                <Button variant="outline" onClick={() => fichier.current?.click()} className="c-carte h-12 rounded-2xl border-sand-300 bg-white">
                   <FileText className="size-4" /> Choisir des fichiers
                 </Button>
               </div>
@@ -129,7 +129,7 @@ function DeposerDossier({ ouvert, surFermer }: { ouvert: boolean; surFermer: () 
 
             <AnimatePresence>
               {fichiers.map((f, i) => (
-                <motion.div key={f.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, x: 30 }} className="flex items-center gap-3 rounded-2xl border border-sand-200 bg-white p-2.5">
+                <motion.div key={f.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, x: 30 }} className="c-carte flex items-center gap-3 rounded-2xl border border-sand-200 bg-white p-2.5">
                   {f.url ? (
                     <img src={f.url} alt="" className="size-12 rounded-lg object-cover" />
                   ) : (
@@ -203,7 +203,7 @@ export default function Locataires() {
             <motion.li key={d.id} variants={elementVariants}>
               <Link
                 to={`/locataires/${d.id}`}
-                className={cn("group block rounded-3xl border bg-white p-4 shadow-soft transition hover:shadow-lift", d.statut === "alerte" ? "border-clay-200 ring-1 ring-clay-100" : "border-sand-200/80")}
+                className={cn("c-carte group block rounded-3xl border bg-white p-4 shadow-soft transition hover:shadow-lift", d.statut === "alerte" ? "border-clay-200 ring-1 ring-clay-100" : "border-sand-200/80")}
               >
                 <div className="flex items-start gap-3">
                   <AvatarClient nom={loc?.nom_affiche ?? "?"} taille="lg" />

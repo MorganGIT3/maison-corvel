@@ -26,7 +26,7 @@ const TYPE_RDV: Record<RendezVous["type"], { libelle: string; couleur: string }>
 function Kpi({ icone: Icone, valeur, libelle, detail, lien, index }: { icone: typeof House; valeur: number; libelle: string; detail: string; lien: string; index: number }) {
   return (
     <motion.div variants={elementVariants}>
-      <Link to={lien} className="group block h-full rounded-3xl border border-sand-200/80 bg-white p-4 shadow-soft transition hover:-translate-y-0.5 hover:shadow-lift sm:p-5">
+      <Link to={lien} className="c-carte group block h-full rounded-3xl border border-sand-200/80 bg-white p-4 shadow-soft transition hover:-translate-y-0.5 hover:shadow-lift sm:p-5">
         <div className="flex items-center justify-between">
           <span className={cn("grid size-10 place-items-center rounded-2xl", index === 0 ? "bg-forest-800 text-gold-300" : "bg-forest-50 text-forest-700")}>
             <Icone className="size-5" />

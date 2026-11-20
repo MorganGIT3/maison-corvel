@@ -60,7 +60,7 @@ export default function FicheBien() {
       {/* Galerie */}
       <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: EASE }} className="grid grid-cols-1 gap-2 sm:grid-cols-4 sm:grid-rows-2">
         <button onClick={() => setGalerie(0)} className="relative sm:col-span-3 sm:row-span-2">
-          <PhotoBien code={b.photos[0]} className="aspect-[4/3] rounded-[26px] sm:aspect-auto sm:h-full sm:min-h-[420px]" tailles="(max-width: 640px) 100vw, 900px" priorite>
+          <PhotoBien code={b.photos[0]} className="aspect-[4/3] rounded-panneau sm:aspect-auto sm:h-full sm:min-h-[420px]" tailles="(max-width: 640px) 100vw, 900px" priorite>
             <div className="absolute top-3 left-3 flex gap-1.5">
               <span className={cn("rounded-full px-2.5 py-1 text-[11.5px] font-bold shadow-soft backdrop-blur", STATUT_BIEN[b.statut].c)}>{STATUT_BIEN[b.statut].l}</span>
               {b.origine === "annonce" && (
@@ -103,7 +103,7 @@ export default function FicheBien() {
 
           <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
             {caract.map(({ i: I, l, v }) => (
-              <div key={l} className="rounded-2xl border border-sand-200/80 bg-white p-3">
+              <div key={l} className="c-carte rounded-2xl border border-sand-200/80 bg-white p-3">
                 <I className="size-4 text-forest-700" />
                 <div className="mt-2 text-[11px] font-semibold tracking-[0.06em] text-sand-500 uppercase">{l}</div>
                 <div className="text-[13.5px] font-medium text-forest-900">{v}</div>
@@ -120,7 +120,7 @@ export default function FicheBien() {
           </div>
           <p className="mt-5 text-[15.5px] leading-relaxed text-forest-950 text-pretty">{b.description}</p>
 
-          <div className="mt-6 h-[300px] overflow-hidden rounded-[26px] border border-sand-200/80">
+          <div className="mt-6 h-[300px] overflow-hidden rounded-panneau border border-sand-200/80">
             <Suspense fallback={<div className="size-full animate-pulse bg-sand-100" />}>
               <CartePoint lat={b.lat} lng={b.lng} label={prixCourt(b.prix)} />
             </Suspense>

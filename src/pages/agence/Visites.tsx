@@ -76,7 +76,7 @@ function DicteeSheet({ rdv, ouvert, surFermer }: { rdv: RendezVous; ouvert: bool
 
   return (
     <Sheet open={ouvert} onOpenChange={(o) => !o && surFermer()}>
-      <SheetContent side={ordinateur ? "right" : "bottom"} className={cn("gap-0 border-0 bg-cream p-0", ordinateur ? "w-[540px] max-w-[540px] sm:max-w-[540px]" : "h-[95dvh] rounded-t-[28px]")}>
+      <SheetContent side={ordinateur ? "right" : "bottom"} className={cn("gap-0 border-0 bg-cream p-0", ordinateur ? "w-[540px] max-w-[540px] sm:max-w-[540px]" : "h-[95dvh] rounded-t-panneau")}>
         <SheetTitle className="sr-only">Compte rendu de visite</SheetTitle>
         <div className="flex h-full flex-col">
           <div className="border-b border-sand-200 px-5 pt-5 pb-4">
@@ -112,7 +112,7 @@ function DicteeSheet({ rdv, ouvert, surFermer }: { rdv: RendezVous; ouvert: bool
                   <div className="mt-3 text-[13.5px] font-semibold text-forest-900">{ecoute ? "Je vous écoute… touchez pour arrêter" : texte ? "Touchez pour compléter" : "Touchez pour dicter"}</div>
                   {erreur && <p className="mt-2 text-[13px] text-clay-600">{erreur}</p>}
                 </div>
-                <div className="rounded-3xl border border-sand-200 bg-white p-4">
+                <div className="c-carte rounded-3xl border border-sand-200 bg-white p-4">
                   <div className="mb-2 flex items-center justify-between text-[11.5px] font-semibold tracking-[0.12em] text-sand-500 uppercase">
                     Vos notes
                     {!texte && (
@@ -141,8 +141,8 @@ function DicteeSheet({ rdv, ouvert, surFermer }: { rdv: RendezVous; ouvert: bool
                     <div className="mb-1 text-[11px] font-semibold tracking-[0.12em] text-sand-500 uppercase">Dicté</div>« {texte} »
                   </div>
                 )}
-                <IAEnTravail actif={phase === "redaction"} className="rounded-[24px]">
-                  <div className="rounded-[24px] bg-white p-5 shadow-soft">
+                <IAEnTravail actif={phase === "redaction"} className="rounded-panneau">
+                  <div className="rounded-panneau bg-white p-5 shadow-soft">
                     <div className="mb-3 flex items-center gap-2 text-[11.5px] font-semibold tracking-[0.14em] text-gold-700 uppercase">
                       <Sparkles className="size-3.5" /> {phase === "redaction" ? "L'IA rédige" : "Compte rendu pour le vendeur"}
                       {phase === "redaction" && <PointsIA />}
@@ -179,7 +179,7 @@ function DicteeSheet({ rdv, ouvert, surFermer }: { rdv: RendezVous; ouvert: bool
               </div>
             ) : (
               <div className="flex gap-2">
-                <Button variant="outline" onClick={() => setPhase("dictee")} disabled={phase !== "relecture"} className="h-12 flex-1 rounded-2xl border-sand-300 bg-white">
+                <Button variant="outline" onClick={() => setPhase("dictee")} disabled={phase !== "relecture"} className="c-carte h-12 flex-1 rounded-2xl border-sand-300 bg-white">
                   <PenLine className="size-4" /> Redicter
                 </Button>
                 <Button onClick={envoyer} disabled={phase !== "relecture" || !vendeur} className="h-12 flex-[1.5] rounded-2xl bg-forest-800 hover:bg-forest-700">
@@ -206,7 +206,7 @@ function PointSheet({ pointId, ouvert, surFermer }: { pointId: string; ouvert: b
   const [envoi, setEnvoi] = useState(false);
   return (
     <Sheet open={ouvert} onOpenChange={(o) => !o && surFermer()}>
-      <SheetContent side={ordinateur ? "right" : "bottom"} className={cn("gap-0 border-0 bg-cream p-0", ordinateur ? "w-[540px] max-w-[540px] sm:max-w-[540px]" : "h-[95dvh] rounded-t-[28px]")}>
+      <SheetContent side={ordinateur ? "right" : "bottom"} className={cn("gap-0 border-0 bg-cream p-0", ordinateur ? "w-[540px] max-w-[540px] sm:max-w-[540px]" : "h-[95dvh] rounded-t-panneau")}>
         <SheetTitle className="sr-only">Point de la semaine</SheetTitle>
         <div className="flex h-full flex-col">
           <div className="border-b border-sand-200 px-5 pt-5 pb-4">
@@ -216,7 +216,7 @@ function PointSheet({ pointId, ouvert, surFermer }: { pointId: string; ouvert: b
             <div className="mt-1 text-[13px] text-sand-600">{vendeur ? `Pour ${vendeur.nom_affiche}` : "Vendeur sans accord e-mail"}</div>
           </div>
           <div className="flex-1 overflow-y-auto px-4 py-5">
-            <div className="rounded-[24px] bg-white p-5 shadow-soft">
+            <div className="rounded-panneau bg-white p-5 shadow-soft">
               <Textarea value={texte} onChange={(e) => setTexte(e.target.value)} className="min-h-[460px] border-0 p-0 text-[14.5px] leading-relaxed shadow-none focus-visible:ring-0" />
             </div>
           </div>
@@ -309,7 +309,7 @@ export default function Visites() {
             const b = etat.biens.find((x) => x.id === v.bien_id);
             const ag = agentParId(etat, v.agent_id);
             return (
-              <motion.li key={v.id} variants={elementVariants} className="flex gap-3.5 rounded-3xl border border-sand-200/80 bg-white p-3 shadow-soft">
+              <motion.li key={v.id} variants={elementVariants} className="c-carte flex gap-3.5 rounded-3xl border border-sand-200/80 bg-white p-3 shadow-soft">
                 <PhotoBien code={b?.photos[0]} className="min-h-[124px] w-[96px] shrink-0 self-stretch rounded-2xl" tailles="96px" />
                 <div className="flex min-w-0 flex-1 flex-col py-0.5">
                   <div className="flex items-center justify-between gap-2">

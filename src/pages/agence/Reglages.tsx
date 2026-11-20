@@ -67,7 +67,7 @@ export default function Reglages() {
       <motion.div variants={listeVariants(0.07)} initial="initial" animate="animate" className="space-y-5">
         {/* Démo */}
         <motion.section variants={elementVariants}>
-          <div className="relative overflow-hidden rounded-[28px] border border-gold-300/70 bg-gradient-to-br from-gold-50 via-white to-white p-5 shadow-glow sm:p-6">
+          <div className="relative overflow-hidden rounded-panneau border border-gold-300/70 bg-gradient-to-br from-gold-50 via-white to-white p-5 shadow-glow sm:p-6">
             <div className="pointer-events-none absolute -top-16 -right-16 size-56 rounded-full bg-gold-300/30 blur-3xl" />
             <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
               <div className="max-w-lg">
@@ -89,7 +89,7 @@ export default function Reglages() {
                 <Sparkles className="size-5 text-gold-300" /> Ajouter un bien (démo)
               </Button>
             </div>
-            <label className="relative mt-5 flex cursor-pointer items-center gap-3 rounded-2xl border border-gold-200/80 bg-white/75 px-4 py-3">
+            <label className="c-carte relative mt-5 flex cursor-pointer items-center gap-3 rounded-2xl border border-gold-200/80 bg-white/75 px-4 py-3">
               <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-gold-50 text-gold-800">
                 <Mic className="size-4" />
               </span>

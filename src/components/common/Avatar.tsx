@@ -27,7 +27,7 @@ export function AvatarInitiales({
   return (
     <span
       className={cn(
-        "inline-grid shrink-0 place-items-center rounded-full font-semibold tracking-wide text-white select-none",
+        "c-avatar inline-grid shrink-0 place-items-center rounded-full font-semibold tracking-wide text-white select-none",
         TAILLES[taille],
         anneau && "ring-2 ring-white ring-offset-0",
         className,
@@ -50,7 +50,7 @@ export function AvatarClient({ nom, taille = "md", className }: { nom: string; t
   const couleur = teintes[h % teintes.length];
   return (
     <span
-      className={cn("inline-grid shrink-0 place-items-center rounded-full font-semibold text-white select-none", TAILLES[taille], className)}
+      className={cn("c-avatar inline-grid shrink-0 place-items-center rounded-full font-semibold text-white select-none", TAILLES[taille], className)}
       style={{ background: `linear-gradient(145deg, ${couleur}, color-mix(in oklab, ${couleur} 70%, black))` }}
       aria-hidden="true"
     >

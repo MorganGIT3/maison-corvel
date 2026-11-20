@@ -152,7 +152,7 @@ export default function Estimations() {
       <motion.ul key={filtre} variants={listeVariants(0.05)} initial="initial" animate="animate" className="grid grid-cols-1 gap-3 lg:grid-cols-2">
         {liste.map((e) => (
           <motion.li key={e.id} variants={elementVariants}>
-            <button onClick={() => setSelection(e.id)} className="block w-full rounded-3xl border border-sand-200/80 bg-white p-4 text-left shadow-soft transition hover:shadow-lift">
+            <button onClick={() => setSelection(e.id)} className="c-carte block w-full rounded-3xl border border-sand-200/80 bg-white p-4 text-left shadow-soft transition hover:shadow-lift">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <div className="flex min-w-0 items-center gap-1.5 text-[12px] text-sand-500">
@@ -202,7 +202,7 @@ export default function Estimations() {
       </motion.ul>
 
       <Sheet open={Boolean(courante)} onOpenChange={(o) => !o && setSelection(null)}>
-        <SheetContent side={ordinateur ? "right" : "bottom"} className={cn("gap-0 overflow-y-auto border-0 bg-cream p-5", ordinateur ? "w-[520px] max-w-[520px] sm:max-w-[520px]" : "h-[94dvh] rounded-t-[28px]")}>
+        <SheetContent side={ordinateur ? "right" : "bottom"} className={cn("gap-0 overflow-y-auto border-0 bg-cream p-5", ordinateur ? "w-[520px] max-w-[520px] sm:max-w-[520px]" : "h-[94dvh] rounded-t-panneau")}>
           <SheetTitle className="sr-only">Estimation</SheetTitle>
           {!ordinateur && <div className="mx-auto mb-4 h-1.5 w-10 shrink-0 rounded-full bg-sand-300" />}
           {courante && (

@@ -6,6 +6,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { SessionProvider, useSession } from "@/lib/session";
 import { AppShell } from "@/components/layout/AppShell";
 import { ChargementPage } from "@/components/common/Chargement";
+import { Protege } from "@/components/layout/Protege";
+import { ui } from "@/themes";
 
 const Connexion = lazy(() => import("@/pages/Connexion"));
 const MesAcheteurs = lazy(() => import("@/pages/agence/MesAcheteurs"));
@@ -33,6 +35,8 @@ const PageAccord = lazy(() => import("@/pages/public/PageAccord"));
 const PageRetrait = lazy(() => import("@/pages/public/PageRetrait"));
 
 const s = (el: ReactNode) => <Suspense fallback={<ChargementPage />}>{el}</Suspense>;
+/** Page publique : derrière le code d'accès de l'app. */
+const p = (el: ReactNode) => <Protege>{s(el)}</Protege>;
 
 function EspaceAgence() {
   const { session } = useSession();
@@ -41,12 +45,12 @@ function EspaceAgence() {
 }
 
 const router = createBrowserRouter([
-  { path: "/estimation", element: s(<EstimationPublique />) },
-  { path: "/site", element: s(<SiteVitrine />) },
-  { path: "/widget", element: s(<WidgetSeul />) },
-  { path: "/b/:jeton", element: s(<PageBien />) },
-  { path: "/accord/:jeton", element: s(<PageAccord />) },
-  { path: "/retrait/:jeton", element: s(<PageRetrait />) },
+  { path: "/estimation", element: p(<EstimationPublique />) },
+  { path: "/site", element: p(<SiteVitrine />) },
+  { path: "/widget", element: p(<WidgetSeul />) },
+  { path: "/b/:jeton", element: p(<PageBien />) },
+  { path: "/accord/:jeton", element: p(<PageAccord />) },
+  { path: "/retrait/:jeton", element: p(<PageRetrait />) },
   {
     path: "/",
     element: <EspaceAgence />,
@@ -81,14 +85,7 @@ export default function App() {
             <Toaster
               position="top-center"
               offset={16}
-              toastOptions={{
-                classNames: {
-                  toast: "!rounded-2xl !border-sand-200 !bg-white !shadow-lift !font-sans",
-                  title: "!text-forest-900 !font-semibold",
-                  description: "!text-sand-700",
-                  actionButton: "!bg-forest-800 !text-cream !rounded-lg",
-                },
-              }}
+              toastOptions={{ classNames: ui.toasts }}
             />
           </SessionProvider>
         </TooltipProvider>

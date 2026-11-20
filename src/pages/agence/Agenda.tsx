@@ -148,7 +148,7 @@ export default function Agenda() {
                   return (
                     <motion.li key={r.id} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.06 }} className="relative">
                       <span className="absolute top-5 -left-[27px] size-3 rounded-full ring-4 ring-cream" style={{ background: T.couleur }} />
-                      <div className="flex gap-3 rounded-3xl border border-sand-200/80 bg-white p-3.5 shadow-soft">
+                      <div className="c-carte flex gap-3 rounded-3xl border border-sand-200/80 bg-white p-3.5 shadow-soft">
                         <div className="w-[62px] shrink-0 pt-0.5">
                           <div className="font-display text-[17px] leading-none whitespace-nowrap text-forest-900 tabular">{heure(r.debut)}</div>
                           <div className="mt-1 text-[11.5px] whitespace-nowrap text-sand-500 tabular">{heure(r.fin)}</div>

@@ -1,0 +1,212 @@
+/* ═════════════════ Design « Éditorial » ═════════════════
+   Un magazine d'architecture : papier, encre, un seul vermillon. Serif de titrage, filets, aucun arrondi, aucune ombre. */
+
+:root[data-theme="editorial"] {
+  --police-texte: "Instrument Sans Variable", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --police-titre: "Instrument Serif", "Times New Roman", Georgia, serif;
+  --police-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --police-note: "Instrument Serif", Georgia, serif;
+
+  --cream: #f3efe7;
+  --ink: #16130f;
+
+  /* encre (primaire) */
+  --forest-50: #ece7dd;
+  --forest-100: #e2dcd0;
+  --forest-200: #cdc5b6;
+  --forest-300: #aaa190;
+  --forest-400: #847b6b;
+  --forest-500: #5f584c;
+  --forest-600: #413c34;
+  --forest-700: #2c2822;
+  --forest-800: #1d1a16;
+  --forest-900: #16130f;
+  --forest-950: #0c0a08;
+
+  /* vermillon (accent) */
+  --gold-50: #fbece6;
+  --gold-100: #f7d9cd;
+  --gold-200: #efb39c;
+  --gold-300: #e88d6c;
+  --gold-400: #df6a43;
+  --gold-500: #d2421c;
+  --gold-600: #b23615;
+  --gold-700: #902b11;
+  --gold-800: #6f210d;
+  --gold-900: #4d1709;
+
+  /* gris chauds du papier */
+  --sand-50: #f8f5ef;
+  --sand-100: #ede8de;
+  --sand-200: #ded7c9;
+  --sand-300: #cbc2b1;
+  --sand-400: #a99f8e;
+  --sand-500: #867d6d;
+  --sand-600: #655d51;
+  --sand-700: #4b453c;
+  --sand-800: #312d27;
+  --sand-900: #16130f;
+
+  /* carmin (alerte) */
+  --clay-50: #f9ecee;
+  --clay-100: #f2d4d9;
+  --clay-200: #e5a9b3;
+  --clay-500: #a8223a;
+  --clay-600: #8d1b30;
+  --clay-700: #701526;
+
+  --r-sm: 0px;
+  --r-md: 0px;
+  --r-lg: 0px;
+  --r-xl: 0px;
+  --r-2xl: 0px;
+  --r-3xl: 0px;
+  --r-panneau: 0px;
+  --ombre-soft: none;
+  --ombre-lift: none;
+  --ombre-glow: none;
+
+  --radius: 0px;
+  --background: #f3efe7;
+  --foreground: #16130f;
+  --card: #f8f5ef;
+  --card-foreground: #16130f;
+  --popover: #f8f5ef;
+  --popover-foreground: #16130f;
+  --primary: #16130f;
+  --primary-foreground: #f3efe7;
+  --secondary: #ede8de;
+  --secondary-foreground: #16130f;
+  --muted: #ede8de;
+  --muted-foreground: #655d51;
+  --accent: #ede8de;
+  --accent-foreground: #16130f;
+  --destructive: #a8223a;
+  --border: #d6cebf;
+  --input: #c6bdac;
+  --ring: #d2421c;
+}
+
+/* papier : un grain très léger */
+[data-theme="editorial"] body {
+  background-color: #f3efe7;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.09 0 0 0 0 0.07 0 0 0 0 0.05 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  font-feature-settings: "kern", "liga", "onum";
+}
+[data-theme="editorial"] .tabular {
+  font-feature-settings: "tnum", "lnum";
+}
+[data-theme="editorial"] ::selection {
+  background: rgb(210 66 28 / 0.22);
+}
+
+/* aucun arrondi, sauf les pastilles rondes (portraits, points) */
+[data-theme="editorial"] [class*="rounded"]:not(.c-avatar):not(.garder-arrondi),
+[data-theme="editorial"] [data-slot] {
+  border-radius: 0 !important;
+}
+[data-theme="editorial"] [class*="shadow"],
+[data-theme="editorial"] [data-slot] {
+  --tw-shadow: 0 0 #0000 !important;
+}
+
+/* titres : serif de titrage, jamais en gras */
+[data-theme="editorial"] :is(h1, h2, h3, .font-display) {
+  font-weight: 400 !important;
+  letter-spacing: -0.012em;
+  font-size-adjust: 0.47;
+}
+[data-theme="editorial"] h2 {
+  letter-spacing: -0.01em;
+}
+
+/* blocs : pas de boîtes, des filets */
+[data-theme="editorial"] .c-carte {
+  background-color: transparent !important;
+  border-width: 1px 0 0 0 !important;
+  border-color: var(--forest-900) !important;
+  box-shadow: none !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+[data-theme="editorial"] .c-carte.overflow-hidden {
+  padding-left: 0 !important;
+}
+[data-theme="editorial"] .c-titre-section h2 {
+  font-size: 30px;
+}
+
+/* étiquettes et puces : petites capitales filetées */
+[data-theme="editorial"] .c-puce,
+[data-theme="editorial"] .c-accord {
+  border-radius: 0 !important;
+  background: transparent !important;
+  border: 1px solid currentColor !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 3px 7px !important;
+  box-shadow: none !important;
+}
+[data-theme="editorial"] .c-puce-or {
+  color: var(--gold-600) !important;
+}
+[data-theme="editorial"] .c-accord-non {
+  opacity: 0.55;
+}
+
+/* boutons : rectangles d'encre, capitales espacées */
+[data-theme="editorial"] [data-slot="button"] {
+  border-radius: 0 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+}
+[data-theme="editorial"] [data-slot="button"].bg-forest-800:hover,
+[data-theme="editorial"] .hover\:bg-forest-700:hover {
+  background-color: var(--gold-500) !important;
+}
+
+/* champs : une ligne d'écriture */
+[data-theme="editorial"] :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"]) {
+  border-width: 0 0 1px 0 !important;
+  border-color: var(--forest-900) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding-left: 0;
+}
+
+/* photos : sans arrondi, légèrement adoucies */
+[data-theme="editorial"] .c-photo-img {
+  filter: saturate(0.9) contrast(1.02);
+}
+
+/* panneaux et fenêtres */
+[data-theme="editorial"] :is([data-slot="sheet-content"], [data-slot="dialog-content"], [data-slot="popover-content"], [data-slot="dropdown-menu-content"]) {
+  background-color: #f6f2ea !important;
+  border-color: var(--forest-900) !important;
+}
+[data-theme="editorial"] [data-slot="sheet-overlay"],
+[data-theme="editorial"] [data-slot="dialog-overlay"] {
+  background-color: rgb(22 19 15 / 0.45) !important;
+}
+
+/* carte : gravure en noir et blanc */
+[data-theme="editorial"] .corvel-tiles {
+  filter: grayscale(1) contrast(0.92) brightness(1.05) sepia(0.12);
+}
+[data-theme="editorial"] .leaflet-container {
+  background: #e9e4da;
+}
+[data-theme="editorial"] .stream-caret::after {
+  border-radius: 0;
+  width: 2px;
+}
+
+/* l'IA au travail : pas de scintillement doré, un filet */
+[data-theme="editorial"] .ai-shimmer::before,
+[data-theme="editorial"] .ai-shimmer::after {
+  display: none;
+}

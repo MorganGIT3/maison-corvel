@@ -140,7 +140,7 @@ function DetailMessage({ message, surEnvoye, surFiger }: { message: Message; sur
         <AnimatePresence>{phase === "envoye" && envoye && <EnvoiReussi message={envoye} nom={client.nom_affiche} />}</AnimatePresence>
       </div>
 
-      <div className={cn("sticky bottom-0 mt-5 rounded-3xl border border-sand-200 bg-white/90 p-3 shadow-lift backdrop-blur transition-opacity duration-300", phase === "envoye" && "pointer-events-none opacity-0")}>
+      <div className={cn("c-carte sticky bottom-0 mt-5 rounded-3xl border border-sand-200 bg-white/90 p-3 shadow-lift backdrop-blur transition-opacity duration-300", phase === "envoye" && "pointer-events-none opacity-0")}>
         {phase === "edition" ? (
           <div className="flex gap-2">
             <Button variant="ghost" onClick={() => setPhase("apercu")} className="h-12 flex-1 rounded-2xl">
@@ -355,7 +355,7 @@ export default function FileValidation() {
             </AnimatePresence>
           </motion.ul>
           {ordinateur && courant && (
-            <div className="sticky top-24 self-start rounded-[32px] border border-sand-200/80 bg-gradient-to-b from-white to-cream p-5">
+            <div className="sticky top-24 self-start rounded-panneau border border-sand-200/80 bg-gradient-to-b from-white to-cream p-5">
               <DetailMessage key={courant.id} message={courant} surEnvoye={apresEnvoi} surFiger={setFige} />
             </div>
           )}
@@ -364,7 +364,7 @@ export default function FileValidation() {
 
       {!ordinateur && (
         <Sheet open={mobileOuvert && Boolean(courant)} onOpenChange={setMobileOuvert}>
-          <SheetContent side="bottom" className="h-[96dvh] gap-0 overflow-y-auto rounded-t-[28px] border-0 bg-cream px-4 pt-5 pb-[max(1rem,env(safe-area-inset-bottom))]">
+          <SheetContent side="bottom" className="h-[96dvh] gap-0 overflow-y-auto rounded-t-panneau border-0 bg-cream px-4 pt-5 pb-[max(1rem,env(safe-area-inset-bottom))]">
             <SheetTitle className="sr-only">Message à valider</SheetTitle>
             <div className="mx-auto mb-4 h-1.5 w-10 shrink-0 rounded-full bg-sand-300" />
             {courant && <DetailMessage key={courant.id} message={courant} surEnvoye={apresEnvoi} surFiger={setFige} />}

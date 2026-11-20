@@ -5,54 +5,56 @@
 
 /* ───────────────────────── Maison Corvel — design tokens ───────────────────────── */
 @theme inline {
-  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-serif: "Fraunces Variable", "Fraunces", Georgia, "Times New Roman", serif;
-  --font-display: "Fraunces Variable", "Fraunces", Georgia, serif;
+  --font-sans: var(--police-texte);
+  --font-serif: var(--police-titre);
+  --font-display: var(--police-titre);
+  --font-mono: var(--police-mono);
+  --font-note: var(--police-note);
 
   /* palette */
-  --color-cream: #faf8f5;
-  --color-ink: #1a1a1a;
+  --color-cream: var(--cream);
+  --color-ink: var(--ink);
 
-  --color-forest-50: #f1f5f2;
-  --color-forest-100: #e2ebe5;
-  --color-forest-200: #c6d7cc;
-  --color-forest-300: #9eb9a8;
-  --color-forest-400: #6f957f;
-  --color-forest-500: #4b7560;
-  --color-forest-600: #365b49;
-  --color-forest-700: #2a4a3b;
-  --color-forest-800: #1f3a2e;
-  --color-forest-900: #172c23;
-  --color-forest-950: #0e1c16;
+  --color-forest-50: var(--forest-50);
+  --color-forest-100: var(--forest-100);
+  --color-forest-200: var(--forest-200);
+  --color-forest-300: var(--forest-300);
+  --color-forest-400: var(--forest-400);
+  --color-forest-500: var(--forest-500);
+  --color-forest-600: var(--forest-600);
+  --color-forest-700: var(--forest-700);
+  --color-forest-800: var(--forest-800);
+  --color-forest-900: var(--forest-900);
+  --color-forest-950: var(--forest-950);
 
-  --color-gold-50: #fbf7ef;
-  --color-gold-100: #f5ecda;
-  --color-gold-200: #ebdab7;
-  --color-gold-300: #dfc58f;
-  --color-gold-400: #d4b67c;
-  --color-gold-500: #c8a96a;
-  --color-gold-600: #b08f4f;
-  --color-gold-700: #8e713b;
-  --color-gold-800: #6c5530;
-  --color-gold-900: #4d3d24;
+  --color-gold-50: var(--gold-50);
+  --color-gold-100: var(--gold-100);
+  --color-gold-200: var(--gold-200);
+  --color-gold-300: var(--gold-300);
+  --color-gold-400: var(--gold-400);
+  --color-gold-500: var(--gold-500);
+  --color-gold-600: var(--gold-600);
+  --color-gold-700: var(--gold-700);
+  --color-gold-800: var(--gold-800);
+  --color-gold-900: var(--gold-900);
 
-  --color-sand-50: #faf8f5;
-  --color-sand-100: #f4f1ec;
-  --color-sand-200: #ebe6de;
-  --color-sand-300: #ddd6cb;
-  --color-sand-400: #bcb3a5;
-  --color-sand-500: #968d7f;
-  --color-sand-600: #746c60;
-  --color-sand-700: #58524a;
-  --color-sand-800: #3b3732;
-  --color-sand-900: #1a1a1a;
+  --color-sand-50: var(--sand-50);
+  --color-sand-100: var(--sand-100);
+  --color-sand-200: var(--sand-200);
+  --color-sand-300: var(--sand-300);
+  --color-sand-400: var(--sand-400);
+  --color-sand-500: var(--sand-500);
+  --color-sand-600: var(--sand-600);
+  --color-sand-700: var(--sand-700);
+  --color-sand-800: var(--sand-800);
+  --color-sand-900: var(--sand-900);
 
-  --color-clay-50: #fbf1ee;
-  --color-clay-100: #f7e0d9;
-  --color-clay-200: #efc1b4;
-  --color-clay-500: #c4553c;
-  --color-clay-600: #a94531;
-  --color-clay-700: #8b3726;
+  --color-clay-50: var(--clay-50);
+  --color-clay-100: var(--clay-100);
+  --color-clay-200: var(--clay-200);
+  --color-clay-500: var(--clay-500);
+  --color-clay-600: var(--clay-600);
+  --color-clay-700: var(--clay-700);
 
   /* shadcn semantic mapping */
   --color-background: var(--background);
@@ -74,16 +76,17 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --radius-sm: calc(var(--radius) - 6px);
-  --radius-md: calc(var(--radius) - 4px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 14px);
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+  --radius-xl: var(--r-xl);
+  --radius-2xl: var(--r-2xl);
+  --radius-3xl: var(--r-3xl);
+  --radius-panneau: var(--r-panneau);
 
-  --shadow-soft: 0 1px 2px rgb(26 26 26 / 0.04), 0 6px 20px -10px rgb(31 58 46 / 0.14);
-  --shadow-lift: 0 2px 4px rgb(26 26 26 / 0.04), 0 18px 40px -18px rgb(31 58 46 / 0.28);
-  --shadow-glow: 0 0 0 1px rgb(200 169 106 / 0.35), 0 12px 36px -12px rgb(200 169 106 / 0.45);
+  --shadow-soft: var(--ombre-soft);
+  --shadow-lift: var(--ombre-lift);
+  --shadow-glow: var(--ombre-glow);
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -111,6 +114,63 @@
   --border: #e9e3d9;
   --input: #e2dbcf;
   --ring: #c8a96a;
+}
+
+:root {
+  /* Design d'origine (Corvel) — chaque design redéfinit ces variables dans src/themes/<design>/theme.css */
+  --police-texte: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --police-titre: "Fraunces Variable", "Fraunces", Georgia, "Times New Roman", serif;
+  --police-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --police-note: var(--police-titre);
+  --cream: #faf8f5;
+  --ink: #1a1a1a;
+  --forest-50: #f1f5f2;
+  --forest-100: #e2ebe5;
+  --forest-200: #c6d7cc;
+  --forest-300: #9eb9a8;
+  --forest-400: #6f957f;
+  --forest-500: #4b7560;
+  --forest-600: #365b49;
+  --forest-700: #2a4a3b;
+  --forest-800: #1f3a2e;
+  --forest-900: #172c23;
+  --forest-950: #0e1c16;
+  --gold-50: #fbf7ef;
+  --gold-100: #f5ecda;
+  --gold-200: #ebdab7;
+  --gold-300: #dfc58f;
+  --gold-400: #d4b67c;
+  --gold-500: #c8a96a;
+  --gold-600: #b08f4f;
+  --gold-700: #8e713b;
+  --gold-800: #6c5530;
+  --gold-900: #4d3d24;
+  --sand-50: #faf8f5;
+  --sand-100: #f4f1ec;
+  --sand-200: #ebe6de;
+  --sand-300: #ddd6cb;
+  --sand-400: #bcb3a5;
+  --sand-500: #968d7f;
+  --sand-600: #746c60;
+  --sand-700: #58524a;
+  --sand-800: #3b3732;
+  --sand-900: #1a1a1a;
+  --clay-50: #fbf1ee;
+  --clay-100: #f7e0d9;
+  --clay-200: #efc1b4;
+  --clay-500: #c4553c;
+  --clay-600: #a94531;
+  --clay-700: #8b3726;
+  --r-sm: calc(var(--radius) - 6px);
+  --r-md: calc(var(--radius) - 4px);
+  --r-lg: var(--radius);
+  --r-xl: calc(var(--radius) + 4px);
+  --r-2xl: calc(var(--radius) + 8px);
+  --r-3xl: calc(var(--radius) + 14px);
+  --r-panneau: 28px;
+  --ombre-soft: 0 1px 2px rgb(26 26 26 / 0.04), 0 6px 20px -10px rgb(31 58 46 / 0.14);
+  --ombre-lift: 0 2px 4px rgb(26 26 26 / 0.04), 0 18px 40px -18px rgb(31 58 46 / 0.28);
+  --ombre-glow: 0 0 0 1px rgb(200 169 106 / 0.35), 0 12px 36px -12px rgb(200 169 106 / 0.45);
 }
 
 @layer base {
@@ -246,7 +306,7 @@
   margin-left: 2px;
   vertical-align: -0.15em;
   border-radius: 2px;
-  background: var(--color-gold-500);
+  background: var(--gold-500);
   animation: pulse-soft 0.9s ease-in-out infinite;
 }
 
@@ -267,7 +327,7 @@
   overflow: hidden;
 }
 .leaflet-control-zoom a {
-  color: var(--color-forest-800) !important;
+  color: var(--forest-800) !important;
   border-color: var(--border) !important;
 }
 .leaflet-div-icon {
