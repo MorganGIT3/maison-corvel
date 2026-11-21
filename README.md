@@ -2,7 +2,32 @@
 
 Agence immobilière **fictive** à Rennes (« Le bon bien, au bon moment »), conçue pour être filmée en vertical (TikTok, Reels, Shorts).
 
-**En ligne : https://maison-corvel.vercel.app** (projet Vercel `maison-corvel`). Après une modification, redéployer avec `npx vercel --prod`.
+## Les designs
+
+Mêmes fonctionnalités, mêmes données : seul le design change (navigation, écran d'accès, accueil, typographies, couleurs, formes, animations).
+
+| Design | Lien | L'idée |
+| --- | --- | --- |
+| Corvel (d'origine) | https://maison-corvel.vercel.app | Vert forêt et or, Fraunces |
+| Éditorial | https://corvel-editorial.vercel.app | Un magazine d'architecture : serif de titrage, filets, une de journal |
+| Nuit | https://corvel-nuit.vercel.app | Luxe du soir : noir chaud, champagne, cadran de montre, dock flottant |
+| Suisse | https://corvel-suisse.vercel.app | Grille, noir, blanc, rouge signal, chiffres géants, bandeau défilant |
+| Doux | https://corvel-doux.vercel.app | Chaleureux : pastels, boutons en relief, porte qui s'ouvre |
+| Atelier | https://corvel-atelier.vercel.app | Sobre : pierre et olive, typographie fine, grandes photos |
+
+Le design est choisi au build par la variable `VITE_THEME` (`corvel`, `editorial`, `nuit`, `suisse`, `doux`, `atelier`). Le code est dans `src/themes/<design>/` ; ce qu'un design ne redessine pas reprend le design d'origine.
+
+En local, on passe d'un design à l'autre avec `?theme=nuit` dans l'adresse (le choix est mémorisé).
+
+## Code d'accès
+
+Chaque design (Éditorial, Nuit, Suisse, Doux, Atelier) est protégé par un code : **4815** pour l'instant. Une fois le bon code saisi, l'appareil est retenu 30 jours. Le code n'est jamais écrit dans le site : seule son empreinte l'est.
+
+Pour le changer : Vercel → le projet (ex. `corvel-nuit`) → Settings → Environment Variables → `CODE_ACCES` → Edit, puis Deployments → Redeploy. Sans `CODE_ACCES` (cas du design d'origine), n'importe quel code de 4 chiffres ou plus ouvre l'app.
+
+## Mettre à jour en ligne
+
+Le code est sur GitHub (dépôt privé `MorganGIT3/maison-corvel`). **Chaque push sur `main` reconstruit automatiquement les 5 designs.** Le design d'origine (`maison-corvel`) se redéploie à part avec `npx vercel --prod` après `npx vercel link --project maison-corvel`.
 
 **Tout est simulé dans le navigateur** : pas de base de données, pas de serveur, pas de vraie IA. Les boutons font comme si : un message « part », un courrier se génère, une visite se réserve… et l'état est mémorisé dans le navigateur (localStorage) jusqu'à la remise à zéro.
 
@@ -25,7 +50,7 @@ npm install
 npm run dev
 ```
 
-Puis ouvrir http://localhost:5173. **Code PIN : n'importe quel code de 4 chiffres ou plus**, puis choisir l'agent.
+Puis ouvrir http://localhost:5173 (ajouter `?theme=editorial`, `?theme=nuit`… pour voir un autre design). En local, **n'importe quel code de 4 chiffres ou plus** ouvre l'app, puis on choisit l'agent.
 
 ## Avant un tournage
 
@@ -53,29 +78,24 @@ Pages publiques utiles : `/site`, `/estimation`, `/widget`, `/b/MC-2402` (la pag
 
 ## Mettre en ligne (Vercel)
 
-Connecté à votre compte Vercel :
+Les 5 designs se mettent à jour tout seuls à chaque push sur GitHub. Pour publier à la main un design (connecté à votre compte Vercel) :
 
 ```powershell
-npx vercel
+npx vercel link --yes --project corvel-nuit
 ```
 
 ```powershell
-npx vercel --prod
+npx vercel deploy --prod
 ```
 
 `vercel.json` gère les routes de l'app. Le site est servi en HTTPS, indispensable pour le micro et la caméra sur téléphone. Chaque lien de bien (`/b/MC-2401`…) affiche sa photo, son titre et son prix dans un SMS ou sur WhatsApp, grâce aux pages générées au build.
-
-Vérifier le build avant :
-
-```powershell
-npm run build
-```
 
 ## Où sont les choses
 
 - `src/data/` : biens, acheteurs, vendeurs, locataires, agenda, conversations, textes d'accord (tout est fictif, modifiable à la main).
 - `src/demo/` : le moteur de démo (état, actions, remise à zéro) et l'« IA » simulée (`src/demo/ia/` : notes de correspondance, rédaction des messages, comptes rendus, estimation, lecture des dossiers).
 - `src/pages/` : écrans agence et pages publiques. `src/components/` : éléments partagés.
+- `src/themes/` : les designs (navigation, écran d'accès, accueil, notes, couleurs, typographies, animations).
 - `public/data/dvf-rennes.json` : ventes DVF. Pour les mettre à jour : `npm run dvf:preparer`.
 
 > Les textes d'accord sont à faire valider par un juriste avant une vraie utilisation. Cette démonstration montre le fonctionnement, elle ne constitue pas un conseil juridique.

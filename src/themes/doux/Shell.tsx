@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router";
 import { AnimatePresence, motion } from "framer-motion";
 import { Bell, LayoutGrid, Lock, X } from "lucide-react";
-import { NAVIGATION, type EntreeNav } from "@/lib/navigation";
+import { NAVIGATION, titrePage, type EntreeNav } from "@/lib/navigation";
 import { useSession } from "@/lib/session";
 import { pageVariants } from "@/lib/motion";
 import { cn } from "@/lib/utils";
@@ -23,10 +23,6 @@ function Icone({ e, className }: { e: EntreeNav; className?: string }) {
   return <I className={className} strokeWidth={2.2} />;
 }
 
-function salutation() {
-  const h = new Date().getHours();
-  return h < 5 || h >= 18 ? "Bonsoir" : "Bonjour";
-}
 
 export function Shell() {
   const location = useLocation();
@@ -94,8 +90,9 @@ export function Shell() {
             <NavLink to="/" className="lg:hidden">
               <Logo compact />
             </NavLink>
-            <div className="hidden font-display text-[26px] font-extrabold tracking-[-0.04em] text-forest-900 lg:block">
-              {salutation()} {session?.agent.prenom}<span className="text-[#F2703A]">.</span>
+            <div className="hidden items-center gap-2.5 lg:flex">
+              <span className="size-2.5 rounded-full" style={{ background: (COULEURS_RUBRIQUES[NAVIGATION.find((n) => (n.to === "/" ? location.pathname === "/" || location.pathname.startsWith("/acheteurs") || location.pathname.startsWith("/validation") : location.pathname.startsWith(n.to)))?.to ?? "/"] ?? COULEURS_RUBRIQUES["/"]).encre }} />
+              <span className="font-display text-[22px] font-extrabold tracking-[-0.04em] text-forest-900">{titrePage(location.pathname)}</span>
             </div>
             <div className="ml-auto flex items-center gap-2">
               <motion.button whileTap={{ scale: 0.9 }} onClick={() => setNotifs(true)} className="relative grid size-11 place-items-center rounded-full bg-white text-forest-900 shadow-soft" aria-label="Notifications">
