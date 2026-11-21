@@ -19,9 +19,9 @@ export const ui: Partial<ThemeUI> = {
   Coche,
   Chargement,
   toasts: {
-    toast: "!rounded-none !border !border-white/40 !bg-[#0C3170] !text-[#EAF2FF] !shadow-[0_20px_40px_-20px_rgba(0,0,0,0.6)] !font-sans",
-    title: "!font-mono !uppercase !tracking-[0.06em] !text-[12px] !text-[#FFDD4A]",
-    description: "!text-[#C6D6EF]",
-    actionButton: "!bg-[#FFDD4A] !text-[#061B40] !rounded-none !font-mono !uppercase",
+    toast: "!rounded-2xl !border !border-[#DDD8CF] !bg-[#F7F5F1] !shadow-[0_16px_40px_-24px_rgba(29,28,25,0.35)] !font-sans",
+    title: "!font-medium !tracking-[-0.01em] !text-[#1D1C19]",
+    description: "!text-[#6B665D]",
+    actionButton: "!bg-[#1D1C19] !text-white !rounded-full",
   },
 };

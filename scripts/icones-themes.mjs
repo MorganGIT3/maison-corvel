@@ -18,10 +18,9 @@ const DESIGNS = {
     <path d="M12 23.5 24 13l12 10.5" fill="none" stroke="#FFF7EE" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M15.5 21.5V35h17V21.5" fill="none" stroke="#FFF7EE" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M21 35v-6.5a3 3 0 0 1 6 0V35" fill="#FFD66B" stroke="#FFF7EE" stroke-width="2.6" stroke-linejoin="round"/>`,
-  plan: (m) => `<rect x="${-m}" y="${-m}" width="${48 + 2 * m}" height="${48 + 2 * m}" fill="#0A2A5E"/>
-    <path d="M10 22 L24 11 L38 22 V38 H10 Z" fill="none" stroke="#EAF2FF" stroke-width="2"/>
-    <path d="M20 38 V29 H28 V38" fill="none" stroke="#FFDD4A" stroke-width="2"/>
-    <path d="M6 43 H42 M6 41 V45 M42 41 V45" stroke="#EAF2FF" stroke-opacity="0.6" stroke-width="1"/>`,
+  atelier: (m) => `<rect x="${-m}" y="${-m}" width="${48 + 2 * m}" height="${48 + 2 * m}" fill="#EEEBE5"/>
+    <path d="M31 16.6a10.2 10.2 0 1 0 0 14.8" fill="none" stroke="#1D1C19" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="34.2" cy="32.6" r="2.3" fill="#6C774B"/>`,
 };
 
 const svg = (taille, marge, corps) =>

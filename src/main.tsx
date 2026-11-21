@@ -15,19 +15,14 @@ import "@fontsource-variable/inter-tight";
 import "@fontsource-variable/jetbrains-mono";
 import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource-variable/figtree";
-import "@fontsource-variable/archivo/wdth.css";
-import "@fontsource-variable/ibm-plex-sans";
-import "@fontsource/ibm-plex-mono/400.css";
-import "@fontsource/ibm-plex-mono/500.css";
-import "@fontsource/ibm-plex-mono/600.css";
-import "@fontsource-variable/caveat";
+import "@fontsource-variable/hanken-grotesk";
 import "leaflet/dist/leaflet.css";
 import "./index.css";
 import "./themes/editorial/theme.css";
 import "./themes/nuit/theme.css";
 import "./themes/suisse/theme.css";
 import "./themes/doux/theme.css";
-import "./themes/plan/theme.css";
+import "./themes/atelier/theme.css";
 import App from "./App";
 
 createRoot(document.getElementById("root")!).render(

@@ -1,6 +1,6 @@
 // Thème actif : fixé au build par VITE_THEME (un projet Vercel = un design).
 // En développement, ?theme=nuit (mémorisé) permet de passer d'un design à l'autre sans relancer.
-export type ThemeId = "corvel" | "editorial" | "nuit" | "suisse" | "doux" | "plan";
+export type ThemeId = "corvel" | "editorial" | "nuit" | "suisse" | "doux" | "atelier";
 
 export const THEMES: { id: ThemeId; nom: string }[] = [
   { id: "corvel", nom: "Corvel (original)" },
@@ -8,7 +8,7 @@ export const THEMES: { id: ThemeId; nom: string }[] = [
   { id: "nuit", nom: "Nuit" },
   { id: "suisse", nom: "Suisse" },
   { id: "doux", nom: "Doux" },
-  { id: "plan", nom: "Plan d'architecte" },
+  { id: "atelier", nom: "Atelier" },
 ];
 
 const VALIDES = new Set<string>(THEMES.map((t) => t.id));

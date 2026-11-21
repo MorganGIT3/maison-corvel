@@ -6,9 +6,9 @@ import { ui as editorial } from "./editorial";
 import { ui as nuit } from "./nuit";
 import { ui as suisse } from "./suisse";
 import { ui as doux } from "./doux";
-import { ui as plan } from "./plan";
+import { ui as atelier } from "./atelier";
 
-const choisi: Partial<ThemeUI> = THEME_ID === "editorial" ? editorial : THEME_ID === "nuit" ? nuit : THEME_ID === "suisse" ? suisse : THEME_ID === "doux" ? doux : THEME_ID === "plan" ? plan : {};
+const choisi: Partial<ThemeUI> = THEME_ID === "editorial" ? editorial : THEME_ID === "nuit" ? nuit : THEME_ID === "suisse" ? suisse : THEME_ID === "doux" ? doux : THEME_ID === "atelier" ? atelier : {};
 
 export const ui: ThemeUI = { ...corvel, ...choisi };
 export { THEME_ID };

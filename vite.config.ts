@@ -16,7 +16,7 @@ const DESIGNS: Record<string, { nom: string; couleur: string; sombre?: boolean }
   nuit: { nom: "Corvel", couleur: "#0B0A08", sombre: true },
   suisse: { nom: "Corvel", couleur: "#FFFFFF" },
   doux: { nom: "Corvel", couleur: "#F5EEE4" },
-  plan: { nom: "Corvel", couleur: "#0A2A5E", sombre: true },
+  atelier: { nom: "Corvel", couleur: "#EEEBE5" },
 };
 
 /**

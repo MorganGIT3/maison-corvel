@@ -1,0 +1,198 @@
+/* ═════════════════ Design « Atelier » ═════════════════
+   Sobre et soigné : pierre, encre chaude, une touche d'olive. Hanken Grotesk en graisses fines,
+   petits arrondis, pas d'ombres appuyées, beaucoup d'air. */
+
+:root[data-theme="atelier"] {
+  --police-texte: "Hanken Grotesk Variable", "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --police-titre: "Hanken Grotesk Variable", "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --police-mono: "Hanken Grotesk Variable", ui-monospace, monospace;
+  --police-note: "Hanken Grotesk Variable", sans-serif;
+
+  --cream: #eeebe5;
+  --ink: #1d1c19;
+
+  /* encre chaude (primaire) */
+  --forest-50: #f1efeb;
+  --forest-100: #e6e3dd;
+  --forest-200: #d3cfc7;
+  --forest-300: #b3aea4;
+  --forest-400: #8d887e;
+  --forest-500: #6c675e;
+  --forest-600: #4e4a43;
+  --forest-700: #36332e;
+  --forest-800: #24221f;
+  --forest-900: #1d1c19;
+  --forest-950: #121110;
+
+  /* olive (accent) */
+  --gold-50: #f1f2ea;
+  --gold-100: #e3e6d6;
+  --gold-200: #c9cfb0;
+  --gold-300: #a9b287;
+  --gold-400: #8a9565;
+  --gold-500: #6c774b;
+  --gold-600: #586239;
+  --gold-700: #474f2e;
+  --gold-800: #383e25;
+  --gold-900: #2a2e1c;
+
+  /* pierre */
+  --sand-50: #f7f5f1;
+  --sand-100: #efece6;
+  --sand-200: #e2ded6;
+  --sand-300: #cdc8be;
+  --sand-400: #aba59a;
+  --sand-500: #8a847a;
+  --sand-600: #6b665d;
+  --sand-700: #504c45;
+  --sand-800: #35322d;
+  --sand-900: #1d1c19;
+
+  /* brique (alerte) */
+  --clay-50: #f7ece8;
+  --clay-100: #efd5cd;
+  --clay-200: #dfaa9a;
+  --clay-500: #a4472f;
+  --clay-600: #8a3a26;
+  --clay-700: #6f2e1e;
+
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 8px;
+  --r-xl: 10px;
+  --r-2xl: 12px;
+  --r-3xl: 14px;
+  --r-panneau: 18px;
+  --ombre-soft: 0 1px 2px rgb(29 28 25 / 0.04);
+  --ombre-lift: 0 18px 40px -24px rgb(29 28 25 / 0.3);
+  --ombre-glow: 0 0 0 1px rgb(108 119 75 / 0.3);
+
+  --radius: 8px;
+  --background: #eeebe5;
+  --foreground: #1d1c19;
+  --card: #f7f5f1;
+  --card-foreground: #1d1c19;
+  --popover: #f7f5f1;
+  --popover-foreground: #1d1c19;
+  --primary: #1d1c19;
+  --primary-foreground: #ffffff;
+  --secondary: #e6e3dd;
+  --secondary-foreground: #1d1c19;
+  --muted: #e6e3dd;
+  --muted-foreground: #6b665d;
+  --accent: #e3e6d6;
+  --accent-foreground: #1d1c19;
+  --destructive: #a4472f;
+  --border: #dcd7ce;
+  --input: #d3cec4;
+  --ring: #6c774b;
+}
+
+[data-theme="atelier"] body {
+  background-color: #eeebe5;
+  letter-spacing: -0.006em;
+  font-feature-settings: "ss01", "cv01";
+}
+[data-theme="atelier"] ::selection {
+  background: #c9cfb0;
+}
+
+/* titres : fins et serrés, jamais en gras */
+[data-theme="atelier"] :is(h1, h2, h3) {
+  font-weight: 400 !important;
+  letter-spacing: -0.032em;
+}
+[data-theme="atelier"] .font-display {
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+/* cartes : pierre claire, filet fin, pas d'ombre */
+[data-theme="atelier"] .c-carte {
+  background-color: #f7f5f1 !important;
+  border-color: #e2ded6 !important;
+  box-shadow: none !important;
+}
+[data-theme="atelier"] .bg-white {
+  background-color: #f7f5f1;
+}
+[data-theme="atelier"] :is(.bg-white\/70, .bg-white\/75, .bg-white\/85, .bg-white\/90, .bg-white\/95) {
+  background-color: rgb(247 245 241 / 0.92);
+}
+
+/* boutons : pilules, texte normal */
+[data-theme="atelier"] [data-slot="button"] {
+  border-radius: 999px !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.01em;
+}
+[data-theme="atelier"] :is([data-slot="button"].bg-forest-800:hover, .hover\:bg-forest-700:hover) {
+  background-color: #586239 !important;
+}
+[data-theme="atelier"] [data-slot="button"].bg-gold-500 {
+  color: #fff !important;
+}
+
+/* puces : discrètes */
+[data-theme="atelier"] .c-puce,
+[data-theme="atelier"] .c-accord {
+  background: transparent !important;
+  border: 1px solid #d3cec4 !important;
+  font-weight: 450 !important;
+  box-shadow: none !important;
+}
+[data-theme="atelier"] .c-puce-or {
+  background: #e3e6d6 !important;
+  border-color: #e3e6d6 !important;
+  color: #474f2e !important;
+}
+[data-theme="atelier"] .c-puce-foret,
+[data-theme="atelier"] .c-accord-ok {
+  border-color: #c9cfb0 !important;
+  color: #474f2e !important;
+}
+[data-theme="atelier"] .c-accord-non {
+  opacity: 0.55;
+}
+[data-theme="atelier"] .bg-gold-500 {
+  color: #fff;
+}
+
+/* champs */
+[data-theme="atelier"] :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"]) {
+  background-color: #fbfaf8 !important;
+  border-color: #d3cec4 !important;
+  box-shadow: none !important;
+}
+[data-theme="atelier"] :is([data-slot="input"], [data-slot="textarea"]):focus-visible {
+  border-color: #6c774b !important;
+  box-shadow: 0 0 0 3px rgb(108 119 75 / 0.15) !important;
+}
+
+/* panneaux */
+[data-theme="atelier"] :is([data-slot="sheet-content"], [data-slot="dialog-content"]) {
+  background-color: #f2efea !important;
+}
+[data-theme="atelier"] :is([data-slot="sheet-overlay"], [data-slot="dialog-overlay"]) {
+  background-color: rgb(29 28 25 / 0.32) !important;
+  backdrop-filter: blur(3px);
+}
+
+/* photos et carte */
+[data-theme="atelier"] .c-photo-img {
+  filter: saturate(0.92);
+}
+[data-theme="atelier"] .corvel-tiles {
+  filter: grayscale(0.85) sepia(0.12) brightness(1.04) contrast(0.94);
+}
+[data-theme="atelier"] .leaflet-container {
+  background: #e6e2db;
+}
+[data-theme="atelier"] .ai-shimmer::before,
+[data-theme="atelier"] .ai-shimmer::after {
+  display: none;
+}
+[data-theme="atelier"] .stream-caret::after {
+  background: #6c774b;
+  width: 2px;
+}
