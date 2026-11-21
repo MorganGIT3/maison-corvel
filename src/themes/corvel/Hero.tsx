@@ -13,7 +13,8 @@ import { cn } from "@/lib/utils";
 export function prochaineHeure() {
   const d = new Date();
   d.setHours(d.getHours() + 1, 0, 0, 0);
-  return `${new Intl.DateTimeFormat("fr-FR", { hour: "numeric", timeZone: "Europe/Paris" }).format(d).replace(/s?h$/, "")} h`;
+  const h = Number(new Intl.DateTimeFormat("fr-FR", { hour: "numeric", hourCycle: "h23", timeZone: "Europe/Paris" }).formatToParts(d).find((p) => p.type === "hour")?.value ?? d.getHours());
+  return `${h} h`;
 }
 
 function minutesDepuisHeurePile() {
