@@ -1,1 +1,229 @@
-/* Design doux */
+/* ═════════════════ Design « Doux » ═════════════════
+   Chaleureux et tactile : avoine, cacao, abricot, pastels. Bricolage Grotesque, gros arrondis, boutons en relief. */
+
+:root[data-theme="doux"] {
+  --police-texte: "Figtree Variable", "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --police-titre: "Bricolage Grotesque Variable", "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --police-mono: "Figtree Variable", ui-monospace, monospace;
+  --police-note: "Bricolage Grotesque Variable", sans-serif;
+
+  --cream: #f5eee4;
+  --ink: #2b1e16;
+
+  /* cacao (primaire) */
+  --forest-50: #f6eee6;
+  --forest-100: #eedfd0;
+  --forest-200: #dfc6ae;
+  --forest-300: #c9a585;
+  --forest-400: #a9805f;
+  --forest-500: #876147;
+  --forest-600: #6a4a36;
+  --forest-700: #4a3426;
+  --forest-800: #2b1e16;
+  --forest-900: #2b1e16;
+  --forest-950: #1c130d;
+
+  /* abricot (accent) */
+  --gold-50: #fff4ec;
+  --gold-100: #ffe3d3;
+  --gold-200: #ffc8a8;
+  --gold-300: #ffab7e;
+  --gold-400: #f98b57;
+  --gold-500: #f2703a;
+  --gold-600: #d85a27;
+  --gold-700: #b2461c;
+  --gold-800: #8a3615;
+  --gold-900: #62260f;
+
+  /* avoine */
+  --sand-50: #fbf7f1;
+  --sand-100: #f3eadf;
+  --sand-200: #e8dccd;
+  --sand-300: #d8c8b5;
+  --sand-400: #bba791;
+  --sand-500: #9b8670;
+  --sand-600: #7c6855;
+  --sand-700: #5e4e3f;
+  --sand-800: #40352b;
+  --sand-900: #2b1e16;
+
+  /* framboise (alerte) */
+  --clay-50: #fdeef0;
+  --clay-100: #fad7dc;
+  --clay-200: #f4aeb9;
+  --clay-500: #e0445e;
+  --clay-600: #c2324b;
+  --clay-700: #9e263b;
+
+  --r-sm: 10px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+  --r-2xl: 24px;
+  --r-3xl: 30px;
+  --r-panneau: 34px;
+  --ombre-soft: 0 1px 0 rgb(43 30 22 / 0.03), 0 10px 28px -14px rgb(120 80 40 / 0.28);
+  --ombre-lift: 0 2px 0 rgb(43 30 22 / 0.03), 0 22px 44px -18px rgb(120 80 40 / 0.4);
+  --ombre-glow: 0 12px 30px -10px rgb(242 112 58 / 0.5);
+
+  --radius: 16px;
+  --background: #f5eee4;
+  --foreground: #2b1e16;
+  --card: #fffdf9;
+  --card-foreground: #2b1e16;
+  --popover: #fffdf9;
+  --popover-foreground: #2b1e16;
+  --primary: #2b1e16;
+  --primary-foreground: #fffdf9;
+  --secondary: #f3eadf;
+  --secondary-foreground: #2b1e16;
+  --muted: #f3eadf;
+  --muted-foreground: #7c6855;
+  --accent: #ffe3d3;
+  --accent-foreground: #2b1e16;
+  --destructive: #e0445e;
+  --border: #ebe0d2;
+  --input: #e3d6c5;
+  --ring: #f2703a;
+}
+
+[data-theme="doux"] body {
+  background-color: #f5eee4;
+  background-image:
+    radial-gradient(40rem 30rem at 0% -5%, #ffe3d3 0%, transparent 60%),
+    radial-gradient(34rem 26rem at 105% 20%, #e3edd8 0%, transparent 60%),
+    radial-gradient(30rem 26rem at 40% 110%, #eae2fb 0%, transparent 60%);
+  background-attachment: fixed;
+  font-weight: 500;
+}
+[data-theme="doux"] ::selection {
+  background: #ffc94d;
+}
+[data-theme="doux"] :is(h1, h2, h3, .font-display) {
+  font-weight: 800 !important;
+  letter-spacing: -0.04em;
+  font-stretch: 90%;
+}
+
+/* cartes : blanches, très arrondies, sans bordure */
+[data-theme="doux"] .c-carte {
+  border-color: transparent !important;
+  background-color: #fffdf9 !important;
+}
+
+/* boutons : pilules en relief qui s'enfoncent */
+[data-theme="doux"] [data-slot="button"],
+.doux-bouton,
+.doux-touche {
+  border-radius: 999px;
+  box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.16);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    background-color 0.2s;
+}
+[data-theme="doux"] [data-slot="button"] {
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+}
+.doux-touche {
+  border-radius: 22px;
+  box-shadow:
+    inset 0 -4px 0 rgb(120 80 40 / 0.12),
+    0 6px 14px -10px rgb(120 80 40 / 0.5);
+}
+[data-theme="doux"] [data-slot="button"]:active,
+.doux-bouton:active {
+  transform: translateY(2px);
+  box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.16);
+}
+[data-theme="doux"] [data-slot="button"][data-variant="outline"],
+[data-theme="doux"] [data-slot="button"][data-variant="ghost"] {
+  box-shadow: none;
+}
+[data-theme="doux"] :is([data-slot="button"].bg-forest-800:hover, .hover\:bg-forest-700:hover) {
+  background-color: #4a3426 !important;
+}
+
+/* puces pastel */
+[data-theme="doux"] .c-puce {
+  font-weight: 700 !important;
+}
+[data-theme="doux"] .c-puce-foret {
+  background: #e3edd8 !important;
+  color: #3a5e2c !important;
+}
+[data-theme="doux"] .c-puce-or {
+  background: #ffe3d3 !important;
+  color: #b04a1c !important;
+}
+[data-theme="doux"] .c-puce-sable {
+  background: #f3eadf !important;
+}
+[data-theme="doux"] .c-accord-ok {
+  background: #e3edd8 !important;
+  border-color: transparent !important;
+  color: #3a5e2c !important;
+}
+
+/* champs */
+[data-theme="doux"] :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"]) {
+  border-radius: 16px !important;
+  background-color: #fffdf9 !important;
+  border-width: 2px !important;
+  border-color: #ebe0d2 !important;
+}
+[data-theme="doux"] :is([data-slot="input"], [data-slot="textarea"]):focus-visible {
+  border-color: #f2703a !important;
+  box-shadow: 0 0 0 4px rgb(242 112 58 / 0.15) !important;
+}
+
+/* photos et panneaux */
+[data-theme="doux"] .c-photo-img {
+  filter: saturate(1.05);
+}
+[data-theme="doux"] :is([data-slot="sheet-content"], [data-slot="dialog-content"]) {
+  background-color: #fffdf9 !important;
+}
+[data-theme="doux"] :is([data-slot="sheet-overlay"], [data-slot="dialog-overlay"]) {
+  background-color: rgb(43 30 22 / 0.35) !important;
+  backdrop-filter: blur(4px);
+}
+
+@media (max-width: 1023px) {
+  [data-theme="doux"] main .sticky.bottom-0 {
+    bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+}
+
+/* l'IA écrit : fond qui ondule doucement */
+.doux-ecrit {
+  background-image: linear-gradient(110deg, #fff4ec, #fff0bf, #e3edd8, #fff4ec);
+  background-size: 300% 100%;
+  animation: doux-ondule 3s ease-in-out infinite;
+}
+@keyframes doux-ondule {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+[data-theme="doux"] .ai-shimmer::before,
+[data-theme="doux"] .ai-shimmer::after {
+  display: none;
+}
+[data-theme="doux"] .stream-caret::after {
+  background: #f2703a;
+  border-radius: 99px;
+}
+
+/* carte : tons chauds */
+[data-theme="doux"] .corvel-tiles {
+  filter: saturate(0.65) sepia(0.28) hue-rotate(-12deg) brightness(1.06) contrast(0.92);
+}
+[data-theme="doux"] .leaflet-container {
+  background: #f1e7d9;
+}
