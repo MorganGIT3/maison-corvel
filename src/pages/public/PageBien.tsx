@@ -1,7 +1,7 @@
 import { lazy, Suspense, useMemo, useState } from "react";
 import { useParams, useSearchParams } from "react-router";
 import { AnimatePresence, motion } from "framer-motion";
-import { Sparkles, CalendarClock, Ruler, BedDouble, Trees, MapPin, Phone, ChevronLeft, ChevronRight, Expand, LoaderCircle } from "lucide-react";
+import { CalendarClock, Ruler, BedDouble, Trees, MapPin, Phone, ChevronLeft, ChevronRight, Expand, LoaderCircle } from "lucide-react";
 import { PublicShell } from "@/components/layout/PublicShell";
 import { CocheAnimee, PhotoBien, Puce } from "@/components/corvel/Elements";
 import { Galerie } from "@/components/corvel/Galerie";
@@ -18,6 +18,7 @@ import { distanceM, minutesAPied } from "@/demo/geo";
 import { loyer, prix, prixCourt, surface } from "@/lib/format";
 import { EASE } from "@/lib/motion";
 import { cn } from "@/lib/utils";
+import { IconeIA } from "@/components/corvel/Elements";
 
 const CartePoint = lazy(() => import("@/components/corvel/CartePoint"));
 
@@ -132,7 +133,7 @@ export default function PageBien() {
           {correspondance && (
             <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.5, ease: EASE }} className="mt-6 rounded-panneau border border-gold-300/70 bg-gradient-to-br from-gold-50 to-white p-5 shadow-glow">
               <div className="flex items-center gap-2 text-[11.5px] font-semibold tracking-[0.14em] text-gold-700 uppercase">
-                <Sparkles className="size-3.5" /> Pourquoi ce bien pour vous{acheteur ? `, ${acheteur.prenom}` : ""}
+                <IconeIA className="size-3.5" /> Pourquoi ce bien pour vous{acheteur ? `, ${acheteur.prenom}` : ""}
               </div>
               <p className="mt-2 text-[16px] leading-relaxed text-forest-950 text-pretty">{correspondance.pourquoi}</p>
             </motion.div>

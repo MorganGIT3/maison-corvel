@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router";
 import { AnimatePresence, motion } from "framer-motion";
-import { Mail, MessageSquare, Send, Sparkles, LoaderCircle, ListChecks, ShieldCheck } from "lucide-react";
+import { Mail, MessageSquare, Send, LoaderCircle, ListChecks, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
@@ -18,6 +18,7 @@ import { useAgent } from "@/lib/session";
 import { useOrdinateur } from "@/lib/hooks";
 import type { Bien, Client, Message } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { IconeIA } from "./Elements";
 
 type Phase = "reflexion" | "ecriture" | "pret" | "envoi" | "envoye";
 
@@ -123,7 +124,7 @@ export function RedactionMessage({
             <div className="text-[11.5px] font-semibold tracking-[0.16em] text-gold-700 uppercase">Message pour</div>
             <div className="mt-1 font-display text-[24px] leading-tight text-forest-900">{acheteur.nom_affiche}</div>
             <div className="mt-2 flex items-center gap-2 text-[13.5px] text-sand-600">
-              {phase === "reflexion" || phase === "ecriture" ? <PointsIA /> : <Sparkles className="size-3.5 text-gold-600" />}
+              {phase === "reflexion" || phase === "ecriture" ? <PointsIA /> : <IconeIA className="size-3.5 text-gold-600" />}
               <AnimatePresence mode="wait">
                 <motion.span key={statut} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }}>
                   {statut}

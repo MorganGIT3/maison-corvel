@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { motion } from "framer-motion";
-import { ArrowRight, Sparkles, MapPinned, Users, Calculator, KeyRound, House } from "lucide-react";
+import { ArrowRight, MapPinned, Users, Calculator, KeyRound, House } from "lucide-react";
 import { PublicShell } from "@/components/layout/PublicShell";
 import { BulleWidget } from "@/components/corvel/Widget";
 import { PhotoBien } from "@/components/corvel/Elements";
@@ -9,6 +9,7 @@ import { useEtat } from "@/demo/store";
 import { prix, surface } from "@/lib/format";
 import { urlPhoto } from "@/lib/photos";
 import { EASE } from "@/lib/motion";
+import { IconeIA } from "@/components/corvel/Elements";
 
 export default function SiteVitrine() {
   const etat = useEtat();
@@ -53,7 +54,7 @@ export default function SiteVitrine() {
       <section className="mx-auto mt-14 max-w-6xl px-4 sm:px-6">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           {[
-            { i: Sparkles, t: "Des biens choisis pour vous", d: "Chaque nouveau mandat est noté sur 100 par rapport à votre recherche, avec deux phrases pour expliquer pourquoi." },
+            { i: IconeIA, t: "Des biens choisis pour vous", d: "Chaque nouveau mandat est noté sur 100 par rapport à votre recherche, avec deux phrases pour expliquer pourquoi." },
             { i: MapPinned, t: "Estimation sur ventes réelles", d: "Une fourchette argumentée par les ventes notariées autour de chez vous, en deux minutes." },
             { i: Users, t: "Quatre conseillers du quartier", d: "Rien ne part sans un humain : chaque message est relu et validé par votre conseiller." },
           ].map(({ i: I, t, d }, k) => (

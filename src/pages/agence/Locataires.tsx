@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { AnimatePresence, motion } from "framer-motion";
-import { Upload, Camera, FolderCheck, Flag, CircleCheck, CircleDashed, FileText, X, Sparkles, ChevronRight, Scale } from "lucide-react";
+import { Upload, Camera, FolderCheck, Flag, CircleCheck, CircleDashed, FileText, X, ChevronRight, Scale } from "lucide-react";
 import { lireEtat, useEtat } from "@/demo/store";
 import { apercusLocaux, creerDossier } from "@/demo/actions";
 import { libellePiece, typeDepuisNom } from "@/demo/ia/dossier";
@@ -16,12 +16,13 @@ import { elementVariants, listeVariants } from "@/lib/motion";
 import { useOrdinateur } from "@/lib/hooks";
 import type { Dossier, Piece } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { IconeIA } from "@/components/corvel/Elements";
 
-export const STATUTS: Record<Dossier["statut"], { libelle: string; classe: string; icone: typeof Flag }> = {
+export const STATUTS: Record<Dossier["statut"], { libelle: string; classe: string; icone: React.ComponentType<{ className?: string; strokeWidth?: number }> }> = {
   alerte: { libelle: "Incohérence", classe: "bg-clay-500 text-white", icone: Flag },
   a_completer: { libelle: "À compléter", classe: "bg-gold-100 text-gold-800", icone: CircleDashed },
   complet: { libelle: "Complet", classe: "bg-forest-800 text-cream", icone: CircleCheck },
-  a_analyser: { libelle: "À analyser", classe: "bg-sand-100 text-sand-700", icone: Sparkles },
+  a_analyser: { libelle: "À analyser", classe: "bg-sand-100 text-sand-700", icone: IconeIA },
 };
 
 const ORDRE: Dossier["statut"][] = ["alerte", "a_analyser", "a_completer", "complet"];
@@ -148,7 +149,7 @@ function DeposerDossier({ ouvert, surFermer }: { ouvert: boolean; surFermer: () 
           </div>
           <div className="border-t border-sand-200 bg-white/70 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur">
             <Button onClick={lancer} disabled={fichiers.length === 0} className="h-[52px] w-full rounded-2xl bg-forest-800 text-[15.5px] hover:bg-forest-700">
-              <Sparkles className="size-5 text-gold-300" /> Analyser le dossier ({fichiers.length} pièce{fichiers.length > 1 ? "s" : ""})
+              <IconeIA className="size-5 text-gold-300" /> Analyser le dossier ({fichiers.length} pièce{fichiers.length > 1 ? "s" : ""})
             </Button>
           </div>
         </div>

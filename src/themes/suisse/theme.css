@@ -219,3 +219,15 @@
   background: #ff3b14;
   width: 0.55ch;
 }
+
+/* marqueurs de carte */
+:root[data-theme="suisse"] {
+  --marqueur-fond: #0a0a0a;
+  --marqueur-texte: #ffffff;
+  --marqueur-accent: #ff3b14;
+  --marqueur-accent-texte: #ffffff;
+  --marqueur-clair: #ffffff;
+  --marqueur-clair-texte: #0a0a0a;
+  --marqueur-bordure: #0a0a0a;
+  --marqueur-rayon: 0px;
+}

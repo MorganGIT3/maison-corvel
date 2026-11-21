@@ -42,24 +42,24 @@ export function CarteBase({
 
 export function iconePrix(texte: string, ton: "foret" | "or" | "sable" = "foret", actif = false) {
   const couleurs = {
-    foret: "background:#1F3A2E;color:#FAF8F5;",
-    or: "background:#C8A96A;color:#0E1C16;",
-    sable: "background:#FFFFFF;color:#1F3A2E;border:1px solid #DDD6CB;",
+    foret: "background:var(--marqueur-fond);color:var(--marqueur-texte);border:1px solid var(--marqueur-cadre, transparent);",
+    or: "background:var(--marqueur-accent);color:var(--marqueur-accent-texte);",
+    sable: "background:var(--marqueur-clair);color:var(--marqueur-clair-texte);border:1px solid var(--marqueur-bordure);",
   };
   return L.divIcon({
     className: "",
     html: `<div style="transform:translate(-50%,-100%) ${actif ? "scale(1.12)" : ""};transition:transform .25s;display:inline-flex;flex-direction:column;align-items:center;">
-      <span style="${couleurs[ton]}padding:4px 9px;border-radius:999px;font:600 12px Inter Variable,Inter,sans-serif;white-space:nowrap;box-shadow:0 6px 16px -6px rgba(31,58,46,.55)">${texte}</span>
-      <span style="width:2px;height:7px;background:${ton === "or" ? "#C8A96A" : "#1F3A2E"};opacity:.8"></span>
+      <span style="${couleurs[ton]}padding:4px 9px;border-radius:var(--marqueur-rayon);font:600 12px var(--police-texte);white-space:nowrap;box-shadow:0 6px 16px -6px rgba(31,58,46,.55)">${texte}</span>
+      <span style="width:2px;height:7px;background:${ton === "or" ? "var(--marqueur-accent)" : "var(--marqueur-fond)"};opacity:.8"></span>
     </div>`,
     iconSize: [0, 0],
   });
 }
 
-export function iconePoint(couleur = "#1F3A2E", taille = 14, halo = false) {
+export function iconePoint(couleur = "var(--marqueur-fond)", taille = 14, halo = false) {
   return L.divIcon({
     className: "",
-    html: `<span style="position:absolute;transform:translate(-50%,-50%);display:block;width:${taille}px;height:${taille}px;border-radius:999px;background:${couleur};border:2.5px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.25)${halo ? `,0 0 0 8px ${couleur}33` : ""}"></span>`,
+    html: `<span style="position:absolute;transform:translate(-50%,-50%);display:block;width:${taille}px;height:${taille}px;border-radius:999px;background:${couleur};border:2.5px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.25)${halo ? `,0 0 0 8px color-mix(in srgb, ${couleur} 20%, transparent)` : ""}"></span>`,
     iconSize: [0, 0],
   });
 }
@@ -67,7 +67,7 @@ export function iconePoint(couleur = "#1F3A2E", taille = 14, halo = false) {
 export function iconeLieu(lettre: string) {
   return L.divIcon({
     className: "",
-    html: `<span style="position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:28px;height:28px;border-radius:10px;background:#C8A96A;color:#0E1C16;font:700 12px Inter Variable,Inter,sans-serif;border:2px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.25)">${lettre}</span>`,
+    html: `<span style="position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:28px;height:28px;border-radius:min(10px, var(--marqueur-rayon));background:var(--marqueur-accent);color:var(--marqueur-accent-texte);font:700 12px var(--police-texte);border:2px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.25)">${lettre}</span>`,
     iconSize: [0, 0],
   });
 }

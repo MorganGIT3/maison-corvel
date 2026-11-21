@@ -13,6 +13,11 @@ import { heure, relatif } from "@/lib/format";
 import { EASE, elementVariants, listeVariants } from "@/lib/motion";
 import type { RendezVous } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { couleurTheme } from "@/themes/commun";
+import { THEME_ID } from "@/themes/actif";
+
+/** Barres arrondies ou franches selon le design. */
+const RAYON_BARRE = THEME_ID === "editorial" || THEME_ID === "suisse" ? 0 : THEME_ID === "doux" ? 10 : THEME_ID === "corvel" ? 8 : 4;
 
 const TYPE_RDV: Record<RendezVous["type"], { libelle: string; couleur: string }> = {
   visite: { libelle: "Visite", couleur: "#1F3A2E" },
@@ -165,18 +170,18 @@ export default function TableauDeBord() {
                   <ComposedChart data={serie} margin={{ top: 6, right: 4, left: -24, bottom: 0 }}>
                     <defs>
                       <linearGradient id="degradeVisites" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#1F3A2E" stopOpacity={0.95} />
-                        <stop offset="100%" stopColor="#365B49" stopOpacity={0.75} />
+                        <stop offset="0%" stopColor={couleurTheme("forest-800", "#1F3A2E")} stopOpacity={0.95} />
+                        <stop offset="100%" stopColor={couleurTheme("forest-600", "#365B49")} stopOpacity={0.75} />
                       </linearGradient>
                     </defs>
-                    <XAxis dataKey="semaine" tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: "#968D7F" }} />
-                    <YAxis tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: "#968D7F" }} allowDecimals={false} />
+                    <XAxis dataKey="semaine" tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: couleurTheme("sand-500", "#968D7F") }} />
+                    <YAxis tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: couleurTheme("sand-500", "#968D7F") }} allowDecimals={false} />
                     <Tooltip
                       cursor={{ fill: "rgba(200,169,106,.12)" }}
-                      contentStyle={{ borderRadius: 14, border: "1px solid #E9E3D9", boxShadow: "0 12px 30px -12px rgba(31,58,46,.3)", fontSize: 12.5 }}
+                      contentStyle={{ borderRadius: RAYON_BARRE ? 14 : 0, border: `1px solid ${couleurTheme("sand-200", "#E9E3D9")}`, background: couleurTheme("card", "#FFFFFF"), color: couleurTheme("forest-900", "#172C23"), boxShadow: "0 12px 30px -12px rgba(0,0,0,.3)", fontSize: 12.5 }}
                     />
-                    <Bar dataKey="visites" name="Visites" fill="url(#degradeVisites)" radius={[8, 8, 3, 3]} barSize={22} animationDuration={900} />
-                    <Area type="monotone" dataKey="offres" name="Offres" stroke="#C8A96A" strokeWidth={2.5} fill="#C8A96A" fillOpacity={0.12} animationDuration={1200} />
+                    <Bar dataKey="visites" name="Visites" fill="url(#degradeVisites)" radius={[RAYON_BARRE, RAYON_BARRE, Math.min(3, RAYON_BARRE), Math.min(3, RAYON_BARRE)]} barSize={22} animationDuration={900} />
+                    <Area type="monotone" dataKey="offres" name="Offres" stroke={couleurTheme("gold-500", "#C8A96A")} strokeWidth={2.5} fill={couleurTheme("gold-500", "#C8A96A")} fillOpacity={0.12} animationDuration={1200} />
                   </ComposedChart>
                 </ResponsiveContainer>
               </div>

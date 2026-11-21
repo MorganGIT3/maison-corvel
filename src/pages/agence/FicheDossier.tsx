@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, Flag, CircleCheck, Info, Sparkles, ScanLine, Scale, Send, Wallet, Percent } from "lucide-react";
+import { ArrowLeft, Flag, CircleCheck, Info, ScanLine, Scale, Send, Wallet, Percent } from "lucide-react";
 import { toast } from "sonner";
 import { useEtat, lireEtat } from "@/demo/store";
 import { conclureDossier, enregistrerPiece } from "@/demo/actions";
@@ -16,6 +16,7 @@ import { EASE } from "@/lib/motion";
 import type { Piece } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { STATUTS } from "./Locataires";
+import { IconeIA } from "@/components/corvel/Elements";
 
 function CartePiece({ piece, enLecture, revelee, index }: { piece: Piece; enLecture: boolean; revelee: boolean; index: number }) {
   const alerte = revelee && piece.statut === "alerte";
@@ -225,7 +226,7 @@ export default function FicheDossier() {
       {phase === "repos" && (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-5">
           <Button onClick={() => analyser()} className="h-[52px] w-full rounded-2xl bg-forest-800 text-[15.5px] hover:bg-forest-700 sm:w-auto sm:px-8">
-            <Sparkles className="size-5 text-gold-300" /> Lancer l'analyse IA
+            <IconeIA className="size-5 text-gold-300" /> Lancer l'analyse IA
           </Button>
         </motion.div>
       )}
@@ -249,7 +250,7 @@ export default function FicheDossier() {
           <IAEnTravail actif={phase === "synthese"} className="rounded-panneau">
             <Carte className="p-5 sm:p-6">
               <div className="flex items-center gap-2 text-[11.5px] font-semibold tracking-[0.14em] text-gold-700 uppercase">
-                <Sparkles className="size-3.5" /> L'avis de l'IA sur les documents
+                <IconeIA className="size-3.5" /> L'avis de l'IA sur les documents
               </div>
               {fini && dossier.revenus_mensuels ? (
                 <div className="mt-4 grid grid-cols-2 gap-3">

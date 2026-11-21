@@ -168,6 +168,15 @@
   --r-2xl: calc(var(--radius) + 8px);
   --r-3xl: calc(var(--radius) + 14px);
   --r-panneau: 28px;
+  /* marqueurs de carte */
+  --marqueur-fond: #1f3a2e;
+  --marqueur-texte: #faf8f5;
+  --marqueur-accent: #c8a96a;
+  --marqueur-accent-texte: #0e1c16;
+  --marqueur-clair: #ffffff;
+  --marqueur-clair-texte: #1f3a2e;
+  --marqueur-bordure: #ddd6cb;
+  --marqueur-rayon: 999px;
   --ombre-soft: 0 1px 2px rgb(26 26 26 / 0.04), 0 6px 20px -10px rgb(31 58 46 / 0.14);
   --ombre-lift: 0 2px 4px rgb(26 26 26 / 0.04), 0 18px 40px -18px rgb(31 58 46 / 0.28);
   --ombre-glow: 0 0 0 1px rgb(200 169 106 / 0.35), 0 12px 36px -12px rgb(200 169 106 / 0.45);

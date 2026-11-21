@@ -210,3 +210,15 @@
 [data-theme="editorial"] .ai-shimmer::after {
   display: none;
 }
+
+/* marqueurs de carte */
+:root[data-theme="editorial"] {
+  --marqueur-fond: #16130f;
+  --marqueur-texte: #f3efe7;
+  --marqueur-accent: #d2421c;
+  --marqueur-accent-texte: #ffffff;
+  --marqueur-clair: #f8f5ef;
+  --marqueur-clair-texte: #16130f;
+  --marqueur-bordure: #16130f;
+  --marqueur-rayon: 0px;
+}

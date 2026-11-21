@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { AnimatePresence, motion } from "framer-motion";
-import { Sparkles, Send, ArrowRight, MapPin, CircleCheck } from "lucide-react";
+import { Send, ArrowRight, MapPin, CircleCheck } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { AnneauNote, IAEnTravail, PhotoBien, PointsIA, Puce } from "./Elements";
@@ -19,6 +19,7 @@ import { useOrdinateur } from "@/lib/hooks";
 import type { Bien, Client } from "@/lib/types";
 import type { AnalyseCorrespondance } from "@/demo/ia/correspondance";
 import { cn } from "@/lib/utils";
+import { IconeIA } from "./Elements";
 
 type Etape = "arrivee" | "comparaison" | "trouve" | "redaction" | "pret";
 
@@ -144,7 +145,7 @@ export function ArriveeBien({ ouvert, surFermer }: { ouvert: boolean; surFermer:
                   <div className="absolute inset-0 bg-gradient-to-t from-forest-950/80 via-transparent to-transparent" />
                   <div className="absolute top-3 left-3">
                     <Puce ton="or">
-                      <Sparkles className="size-3" /> Nouveau mandat
+                      <IconeIA className="size-3" /> Nouveau mandat
                     </Puce>
                   </div>
                   <div className="absolute inset-x-0 bottom-0 p-4 text-cream">

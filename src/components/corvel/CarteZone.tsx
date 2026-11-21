@@ -1,5 +1,6 @@
 // Carte de la recherche d'un acheteur : zone dessinée, lieux importants et biens trouvés.
 import { CarteBase, Cadrer, Marker, Polygon, Tooltip, Recalibrer, iconeLieu, iconePrix } from "./Carte";
+import { couleurTheme } from "@/themes/commun";
 import type { Bien, Recherche } from "@/lib/types";
 import { prixCourt } from "@/lib/format";
 
@@ -25,7 +26,7 @@ export default function CarteZone({
       {poly.length > 2 && (
         <Polygon
           positions={poly.map((p) => [p.lat, p.lng])}
-          pathOptions={{ color: "#1F3A2E", weight: 2, dashArray: "6 6", fillColor: "#C8A96A", fillOpacity: 0.16 }}
+          pathOptions={{ color: couleurTheme("marqueur-fond", "#1F3A2E"), weight: 2, dashArray: "6 6", fillColor: couleurTheme("marqueur-accent", "#C8A96A"), fillOpacity: 0.16 }}
         />
       )}
       {recherche.lieux.map((l) => (

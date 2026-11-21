@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { MapPin, ExternalLink, ShieldOff, Phone, Mail, MessageSquare, Mailbox, Sparkles, Lock } from "lucide-react";
+import { MapPin, ExternalLink, ShieldOff, Phone, Mail, MessageSquare, Mailbox, Lock } from "lucide-react";
 import { useEtat, lireEtat } from "@/demo/store";
 import { majEstimation } from "@/demo/actions";
 import { chargerVentes, comparables, estimer, redigerAnalyse } from "@/demo/ia/estimation";
@@ -13,6 +13,7 @@ import { elementVariants, listeVariants } from "@/lib/motion";
 import { useOrdinateur } from "@/lib/hooks";
 import type { Canal, Estimation } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { IconeIA } from "@/components/corvel/Elements";
 
 const CarteEstimation = lazy(() => import("@/components/corvel/CarteEstimation"));
 const ICONES: Record<Canal, typeof Phone> = { telephone: Phone, sms: MessageSquare, email: Mail };
@@ -174,7 +175,7 @@ export default function Estimations() {
                   </div>
                 ) : (
                   <div className="flex items-center gap-2 text-[13px] text-sand-500">
-                    <Sparkles className="size-4 animate-pulse text-gold-600" /> Calcul sur les ventes DVF…
+                    <IconeIA className="size-4 animate-pulse text-gold-600" /> Calcul sur les ventes DVF…
                   </div>
                 )}
                 <div className="text-right text-[12.5px] text-sand-600">{e.prenom ? `${e.prenom} ${e.nom ?? ""}` : "Anonyme"}</div>

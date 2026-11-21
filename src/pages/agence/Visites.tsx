@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Mic, MicOff, Sparkles, Send, LoaderCircle, FileText, CalendarClock, ClipboardList, CircleCheck, PenLine, Wand } from "lucide-react";
+import { Mic, MicOff, Send, LoaderCircle, FileText, CalendarClock, ClipboardList, CircleCheck, PenLine, Wand } from "lucide-react";
 import { toast } from "sonner";
 import { useEtat, lireEtat } from "@/demo/store";
 import { agentParId } from "@/demo/selecteurs";
@@ -21,6 +21,7 @@ import { useAgent } from "@/lib/session";
 import { useOrdinateur } from "@/lib/hooks";
 import type { Bien, RendezVous } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { IconeIA } from "@/components/corvel/Elements";
 
 const EXEMPLE = "Ils ont adoré la lumière du séjour et le jardin. Mais la cuisine est à refaire et le prix les fait hésiter. Ils veulent revenir samedi avec leurs parents.";
 
@@ -144,7 +145,7 @@ function DicteeSheet({ rdv, ouvert, surFermer }: { rdv: RendezVous; ouvert: bool
                 <IAEnTravail actif={phase === "redaction"} className="rounded-panneau">
                   <div className="rounded-panneau bg-white p-5 shadow-soft">
                     <div className="mb-3 flex items-center gap-2 text-[11.5px] font-semibold tracking-[0.14em] text-gold-700 uppercase">
-                      <Sparkles className="size-3.5" /> {phase === "redaction" ? "L'IA rédige" : "Compte rendu pour le vendeur"}
+                      <IconeIA className="size-3.5" /> {phase === "redaction" ? "L'IA rédige" : "Compte rendu pour le vendeur"}
                       {phase === "redaction" && <PointsIA />}
                     </div>
                     {phase === "relecture" ? (
@@ -368,7 +369,7 @@ export default function Visites() {
                       </Button>
                     ) : (
                       <Button variant="outline" onClick={() => genererPoint(b.id)} disabled={generation !== null} className="h-9 rounded-xl border-gold-300 bg-gold-50/60 px-3.5 text-[13px] text-forest-900 hover:bg-gold-50">
-                        {generation === b.id ? <LoaderCircle className="size-4 animate-spin" /> : <Sparkles className="size-4 text-gold-600" />}
+                        {generation === b.id ? <LoaderCircle className="size-4 animate-spin" /> : <IconeIA className="size-4 text-gold-600" />}
                         {generation === b.id ? "Rédaction…" : "Générer le point"}
                       </Button>
                     )}

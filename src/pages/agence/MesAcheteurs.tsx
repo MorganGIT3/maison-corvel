@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { Link } from "react-router";
 import { motion } from "framer-motion";
-import { Sparkles, ChevronRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { useEtat } from "@/demo/store";
 import { accordsClient, correspondancesAcheteur } from "@/demo/selecteurs";
 import { AvatarClient } from "@/components/common/Avatar";
@@ -11,6 +11,7 @@ import { elementVariants, listeVariants } from "@/lib/motion";
 import { useSession } from "@/lib/session";
 import type { Client } from "@/lib/types";
 import { ui } from "@/themes";
+import { IconeIA } from "@/components/corvel/Elements";
 
 export function BlocAcheteursHero({ compact = false }: { compact?: boolean }) {
   const H = ui.Hero;
@@ -92,7 +93,7 @@ export default function MesAcheteurs() {
                 <BadgesAccord accords={accords} compact />
                 {message ? (
                   <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-gold-500 px-2.5 py-1 text-[11.5px] font-bold text-forest-950">
-                    <Sparkles className="size-3" /> Message prêt
+                    <IconeIA className="size-3" /> Message prêt
                     <ChevronRight className="-mr-1 size-3.5" />
                   </span>
                 ) : trouves > 0 ? (

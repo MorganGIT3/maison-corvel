@@ -272,3 +272,19 @@
 [data-theme="nuit"] :is(.font-display, .tabular, h1, h2, h3, button) {
   font-variant-numeric: lining-nums;
 }
+
+/* marqueurs de carte */
+:root[data-theme="nuit"] {
+  --marqueur-fond: #1f1a12;
+  --marqueur-texte: #eadbb8;
+  --marqueur-accent: #e2cb9b;
+  --marqueur-accent-texte: #0b0a08;
+  --marqueur-clair: #15130f;
+  --marqueur-clair-texte: #f3ebdc;
+  --marqueur-bordure: #3a342b;
+  --marqueur-rayon: 999px;
+}
+
+:root[data-theme="nuit"] {
+  --marqueur-cadre: rgb(226 203 155 / 0.4);
+}

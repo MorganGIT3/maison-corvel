@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { MapPin, Search, Minus, Plus, Sparkles, LoaderCircle, Building, House, CircleCheck, ShieldCheck, TrendingUp, CalendarDays, Ruler } from "lucide-react";
+import { MapPin, Search, Minus, Plus, LoaderCircle, Building, House, CircleCheck, ShieldCheck, TrendingUp, CalendarDays, Ruler } from "lucide-react";
 import { PublicShell } from "@/components/layout/PublicShell";
 import { CompteurAnime, IAEnTravail, PointsIA } from "@/components/corvel/Elements";
 import { CasesAccord } from "@/components/corvel/CasesAccord";
@@ -15,6 +15,7 @@ import { dateCourte, prix, prixCourt } from "@/lib/format";
 import { EASE } from "@/lib/motion";
 import type { Canal, ResultatEstimation, VenteDVF } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { IconeIA } from "@/components/corvel/Elements";
 
 const CarteEstimation = lazy(() => import("@/components/corvel/CarteEstimation"));
 
@@ -274,7 +275,7 @@ export default function EstimationPublique() {
                 disabled={phase === "carte" || phase === "analyse"}
                 className="mt-5 h-[54px] w-full rounded-2xl bg-forest-800 text-[16px] shadow-[0_14px_28px_-14px_rgb(31_58_46/0.85)] hover:bg-forest-700"
               >
-                {phase === "carte" || phase === "analyse" ? <LoaderCircle className="size-5 animate-spin" /> : <Sparkles className="size-5" />}
+                {phase === "carte" || phase === "analyse" ? <LoaderCircle className="size-5 animate-spin" /> : <IconeIA className="size-5" />}
                 {phase === "carte" ? "Recherche des ventes…" : phase === "analyse" ? "Analyse en cours…" : phase === "resultat" ? "Relancer l'estimation" : "Estimer mon bien"}
               </Button>
             </div>
@@ -296,7 +297,7 @@ export default function EstimationPublique() {
                   >
                     <div className="flex items-center gap-3">
                       <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-forest-800 text-gold-300">
-                        {phase === "carte" ? <MapPin className="size-5" /> : <Sparkles className="size-5" />}
+                        {phase === "carte" ? <MapPin className="size-5" /> : <IconeIA className="size-5" />}
                       </span>
                       <div className="min-w-0 flex-1">
                         <div className="text-[14.5px] font-semibold text-forest-900">
@@ -368,7 +369,7 @@ export default function EstimationPublique() {
 
                 <div className="c-carte mt-4 rounded-panneau border border-sand-200/80 bg-white p-5 shadow-soft">
                   <div className="flex items-center gap-2 text-[11.5px] font-semibold tracking-[0.14em] text-gold-700 uppercase">
-                    <Sparkles className="size-3.5" /> L'analyse de l'IA
+                    <IconeIA className="size-3.5" /> L'analyse de l'IA
                   </div>
                   <div className={cn("mt-2 space-y-3 text-[15px] leading-relaxed whitespace-pre-line text-forest-950", !ecritureFinie && "stream-caret")}>
                     {analyse || " "}

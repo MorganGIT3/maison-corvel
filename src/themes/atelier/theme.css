@@ -196,3 +196,15 @@
   background: #6c774b;
   width: 2px;
 }
+
+/* marqueurs de carte */
+:root[data-theme="atelier"] {
+  --marqueur-fond: #1d1c19;
+  --marqueur-texte: #ffffff;
+  --marqueur-accent: #6c774b;
+  --marqueur-accent-texte: #ffffff;
+  --marqueur-clair: #f7f5f1;
+  --marqueur-clair-texte: #1d1c19;
+  --marqueur-bordure: #d3cec4;
+  --marqueur-rayon: 999px;
+}

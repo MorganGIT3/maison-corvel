@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link, useParams } from "react-router";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, Phone, MessageSquare, Mail, Lock, Mailbox, ShieldCheck, ShieldOff, QrCode, MicVocal, ChevronRight, Sparkles, X, Scale } from "lucide-react";
+import { ArrowLeft, Phone, MessageSquare, Mail, Lock, Mailbox, ShieldCheck, ShieldOff, QrCode, MicVocal, ChevronRight, X, Scale } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { toast } from "sonner";
 import { useEtat } from "@/demo/store";
@@ -18,6 +18,7 @@ import { EASE } from "@/lib/motion";
 import { useAgent } from "@/lib/session";
 import type { Canal } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { IconeIA } from "@/components/corvel/Elements";
 
 const ICONES: Record<Canal, typeof Phone> = { telephone: Phone, sms: MessageSquare, email: Mail };
 const NOMS: Record<Canal, string> = { telephone: "Appeler", sms: "SMS", email: "E-mail" };
@@ -223,7 +224,7 @@ export default function FicheClient() {
           {client.role === "acheteur" && (
             <Link to={`/acheteurs/${client.id}`} className="group flex items-center gap-3 rounded-3xl border border-gold-300/60 bg-gradient-to-br from-gold-50 to-white p-4 shadow-soft">
               <span className="grid size-11 place-items-center rounded-2xl bg-forest-800 text-gold-300">
-                <Sparkles className="size-5" />
+                <IconeIA className="size-5" />
               </span>
               <div className="min-w-0 flex-1">
                 <div className="font-display text-[18px] text-forest-900">Les biens trouvés par l'IA</div>

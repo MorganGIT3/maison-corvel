@@ -227,3 +227,15 @@
 [data-theme="doux"] .leaflet-container {
   background: #f1e7d9;
 }
+
+/* marqueurs de carte */
+:root[data-theme="doux"] {
+  --marqueur-fond: #2b1e16;
+  --marqueur-texte: #ffffff;
+  --marqueur-accent: #f2703a;
+  --marqueur-accent-texte: #ffffff;
+  --marqueur-clair: #fffdf9;
+  --marqueur-clair-texte: #2b1e16;
+  --marqueur-bordure: #ebe0d2;
+  --marqueur-rayon: 999px;
+}

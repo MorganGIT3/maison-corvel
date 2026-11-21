@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router";
 import { motion } from "framer-motion";
-import { Bell, Sparkles, CalendarCheck, MessagesSquare, Calculator, Building, Send } from "lucide-react";
+import { Bell, CalendarCheck, MessagesSquare, Calculator, Building, Send } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { relatif } from "@/lib/format";
 import { listeVariants, elementVariants } from "@/lib/motion";
@@ -9,9 +9,10 @@ import { urlPhoto } from "@/lib/photos";
 import { cn } from "@/lib/utils";
 import { useEtat } from "@/demo/store";
 import { marquerNotificationsLues } from "@/demo/actions";
+import { IconeIA } from "@/components/corvel/Elements";
 
-const ICONES: Record<string, typeof Bell> = {
-  correspondance: Sparkles,
+const ICONES: Record<string, React.ComponentType<{ className?: string; strokeWidth?: number }>> = {
+  correspondance: IconeIA,
   visite: CalendarCheck,
   conversation: MessagesSquare,
   estimation: Calculator,

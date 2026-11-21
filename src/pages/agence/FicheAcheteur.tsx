@@ -1,25 +1,7 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  ArrowLeft,
-  RefreshCw,
-  Wallet,
-  Ruler,
-  BedDouble,
-  Trees,
-  CalendarClock,
-  Landmark,
-  CircleCheck,
-  Sparkle,
-  MapPin,
-  Send,
-  Sparkles,
-  ChevronDown,
-  Check,
-  X,
-  TriangleExclamationPoint,
-} from "lucide-react";
+import { ArrowLeft, RefreshCw, Wallet, Ruler, BedDouble, Trees, CalendarClock, Landmark, CircleCheck, Sparkle, MapPin, Send, ChevronDown, Check, X, TriangleExclamationPoint } from "lucide-react";
 import { useEtat } from "@/demo/store";
 import { accordsClient, agentParId, correspondancesAcheteur } from "@/demo/selecteurs";
 import { ecarterCorrespondance } from "@/demo/actions";
@@ -32,6 +14,7 @@ import { useAgent } from "@/lib/session";
 import type { Bien, Correspondance } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { IconeIA } from "@/components/corvel/Elements";
 
 const CarteZone = lazy(() => import("@/components/corvel/CarteZone"));
 
@@ -84,7 +67,7 @@ function CarteCorrespondance({
             <div className="absolute top-3 left-3 flex gap-1.5">
               {index === 0 && (
                 <Puce ton="or" className="shadow-soft">
-                  <Sparkles className="size-3" /> Meilleur choix
+                  <IconeIA className="size-3" /> Meilleur choix
                 </Puce>
               )}
               {b.origine === "annonce" && <Puce ton="blanc">Annonce repérée</Puce>}
@@ -121,7 +104,7 @@ function CarteCorrespondance({
           </div>
           <div className="mt-3.5 rounded-2xl bg-gradient-to-br from-gold-50 to-white p-3.5 ring-1 ring-gold-200/50">
             <div className="flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.12em] text-gold-700 uppercase">
-              <Sparkles className="size-3" /> Pourquoi il colle
+              <IconeIA className="size-3" /> Pourquoi il colle
             </div>
             <p className="mt-1.5 text-[14px] leading-relaxed text-forest-950 text-pretty">{c.pourquoi}</p>
           </div>
@@ -153,7 +136,7 @@ function CarteCorrespondance({
                     aMessage ? "bg-gold-500 text-forest-950 hover:bg-gold-400" : "bg-forest-800 hover:bg-forest-700",
                   )}
                 >
-                  {aMessage ? <Send className="size-4" /> : <Sparkles className="size-4" />}
+                  {aMessage ? <Send className="size-4" /> : <IconeIA className="size-4" />}
                   {aMessage ? "Voir le message préparé" : "Préparer le message"}
                 </Button>
                 <Button variant="ghost" onClick={surEcarter} className="h-10 rounded-xl px-3 text-[13.5px] text-sand-600 hover:text-clay-700">
@@ -324,7 +307,7 @@ export default function FicheAcheteur() {
               <div className="rounded-panneau bg-white p-5 sm:p-6">
                 <div className="flex items-center gap-3">
                   <span className="grid size-11 place-items-center rounded-2xl bg-forest-800 text-gold-300">
-                    <Sparkles className="size-5" />
+                    <IconeIA className="size-5" />
                   </span>
                   <div className="min-w-0">
                     <div className="font-display text-[19px] leading-tight text-forest-900">

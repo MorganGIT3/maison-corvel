@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router";
 import { AnimatePresence, motion } from "framer-motion";
-import { Mail, MessageSquare, Send, Pencil, Ban, ShieldCheck, LoaderCircle, Sparkles, CircleCheck, Inbox, ArrowLeft, ChevronRight } from "lucide-react";
+import { Mail, MessageSquare, Send, Pencil, Ban, ShieldCheck, LoaderCircle, CircleCheck, Inbox, ArrowLeft, ChevronRight } from "lucide-react";
 import { toast } from "sonner";
 import { useEtat } from "@/demo/store";
 import { accordsClient, agentParId } from "@/demo/selecteurs";
@@ -21,6 +21,7 @@ import { useAgent } from "@/lib/session";
 import { useOrdinateur } from "@/lib/hooks";
 import type { Canal, Message } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { IconeIA } from "@/components/corvel/Elements";
 
 const MOTIFS = ["Bien déjà proposé par téléphone", "Client déjà en négociation", "Ton à revoir", "Bien plus disponible"];
 
@@ -80,7 +81,7 @@ function DetailMessage({ message, surEnvoye, surFiger }: { message: Message; sur
           <div className="font-display text-[21px] leading-tight text-forest-900">{client.nom_affiche}</div>
           <div className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[13px] text-sand-600">
             <span className="inline-flex items-center gap-1">
-              <Sparkles className="size-3.5 text-gold-600" /> Rédigé par l'IA {relatif(message.cree_le)}
+              <IconeIA className="size-3.5 text-gold-600" /> Rédigé par l'IA {relatif(message.cree_le)}
             </span>
             {message.modifie_le && <span>· modifié par {agentParId(etat, message.modifie_par).prenom}</span>}
           </div>

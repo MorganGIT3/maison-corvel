@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Sparkles, RotateCcw, Building, Users, ShieldCheck, PenLine, Radar, Smartphone, Check, Scale, Mic } from "lucide-react";
+import { RotateCcw, Building, Users, ShieldCheck, PenLine, Radar, Smartphone, Check, Scale, Mic } from "lucide-react";
 import { toast } from "sonner";
 import { useEtat, reinitialiserDemo } from "@/demo/store";
 import { majAgence } from "@/demo/actions";
@@ -16,6 +16,7 @@ import { definirDicteeSimulee, useDicteeSimulee } from "@/lib/dictee";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { elementVariants, listeVariants } from "@/lib/motion";
 import type { Agence, Canal } from "@/lib/types";
+import { IconeIA } from "@/components/corvel/Elements";
 
 function Section({ icone: Icone, titre, description, children }: { icone: typeof Building; titre: string; description?: string; children: React.ReactNode }) {
   return (
@@ -72,7 +73,7 @@ export default function Reglages() {
             <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
               <div className="max-w-lg">
                 <div className="flex items-center gap-2 text-[11.5px] font-semibold tracking-[0.16em] text-gold-700 uppercase">
-                  <Sparkles className="size-3.5" /> Mode démo
+                  <IconeIA className="size-3.5" /> Mode démo
                 </div>
                 <h2 className="mt-1.5 text-[24px] leading-tight font-normal text-forest-900">Faire arriver un nouveau bien</h2>
                 <p className="mt-1.5 text-[14.5px] text-sand-700">
@@ -86,7 +87,7 @@ export default function Reglages() {
                 }}
                 className="h-14 shrink-0 rounded-2xl bg-forest-800 px-6 text-[15.5px] shadow-[0_14px_28px_-14px_rgb(31_58_46/0.9)] hover:bg-forest-700"
               >
-                <Sparkles className="size-5 text-gold-300" /> Ajouter un bien (démo)
+                <IconeIA className="size-5 text-gold-300" /> Ajouter un bien (démo)
               </Button>
             </div>
             <label className="c-carte relative mt-5 flex cursor-pointer items-center gap-3 rounded-2xl border border-gold-200/80 bg-white/75 px-4 py-3">
