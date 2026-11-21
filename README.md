@@ -21,7 +21,7 @@ En local, on passe d'un design à l'autre avec `?theme=nuit` dans l'adresse (le 
 
 ## Code d'accès
 
-Chaque design (Éditorial, Nuit, Suisse, Doux, Atelier) est protégé par un code : **4815** pour l'instant. Une fois le bon code saisi, l'appareil est retenu 30 jours. Le code n'est jamais écrit dans le site : seule son empreinte l'est.
+Chaque design (Éditorial, Nuit, Suisse, Doux, Atelier) est protégé par un code : **0000**. Une fois le bon code saisi, l'appareil est retenu 30 jours. Le code n'est jamais écrit dans le site : seule son empreinte l'est.
 
 Pour le changer : Vercel → le projet (ex. `corvel-nuit`) → Settings → Environment Variables → `CODE_ACCES` → Edit, puis Deployments → Redeploy. Sans `CODE_ACCES` (cas du design d'origine), n'importe quel code de 4 chiffres ou plus ouvre l'app.
 
