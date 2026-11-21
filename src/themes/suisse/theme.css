@@ -1,1 +1,221 @@
-/* Design suisse */
+/* ═════════════════ Design « Suisse » ═════════════════
+   Style typographique international : grille, noir, blanc, un rouge signal. Inter Tight très serré. */
+
+:root[data-theme="suisse"] {
+  --police-texte: "Inter Tight Variable", "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --police-titre: "Inter Tight Variable", "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --police-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+  --police-note: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --cream: #ffffff;
+  --ink: #0a0a0a;
+
+  --forest-50: #f3f3f2;
+  --forest-100: #e7e7e5;
+  --forest-200: #cfcfcc;
+  --forest-300: #a6a6a3;
+  --forest-400: #7b7b78;
+  --forest-500: #545452;
+  --forest-600: #363635;
+  --forest-700: #1f1f1e;
+  --forest-800: #0a0a0a;
+  --forest-900: #0a0a0a;
+  --forest-950: #000000;
+
+  --gold-50: #fff1ed;
+  --gold-100: #ffded5;
+  --gold-200: #ffb7a5;
+  --gold-300: #ff8f73;
+  --gold-400: #ff6542;
+  --gold-500: #ff3b14;
+  --gold-600: #e3300c;
+  --gold-700: #c4280a;
+  --gold-800: #9a1f07;
+  --gold-900: #6c1505;
+
+  --sand-50: #fafafa;
+  --sand-100: #f2f2f1;
+  --sand-200: #e4e4e2;
+  --sand-300: #d2d2cf;
+  --sand-400: #a3a3a0;
+  --sand-500: #757572;
+  --sand-600: #545452;
+  --sand-700: #3d3d3b;
+  --sand-800: #262625;
+  --sand-900: #0a0a0a;
+
+  --clay-50: #fdecec;
+  --clay-100: #f9d0d0;
+  --clay-200: #f2a5a5;
+  --clay-500: #c8102e;
+  --clay-600: #a50d26;
+  --clay-700: #820a1e;
+
+  --r-sm: 0px;
+  --r-md: 0px;
+  --r-lg: 0px;
+  --r-xl: 0px;
+  --r-2xl: 0px;
+  --r-3xl: 0px;
+  --r-panneau: 0px;
+  --ombre-soft: none;
+  --ombre-lift: none;
+  --ombre-glow: none;
+
+  --radius: 0px;
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  --primary: #0a0a0a;
+  --primary-foreground: #ffffff;
+  --secondary: #f2f2f1;
+  --secondary-foreground: #0a0a0a;
+  --muted: #f2f2f1;
+  --muted-foreground: #545452;
+  --accent: #f2f2f1;
+  --accent-foreground: #0a0a0a;
+  --destructive: #c8102e;
+  --border: #0a0a0a;
+  --input: #0a0a0a;
+  --ring: #ff3b14;
+}
+
+[data-theme="suisse"] body {
+  background: #ffffff;
+  font-feature-settings: "ss01", "cv11";
+}
+[data-theme="suisse"] ::selection {
+  background: #ff3b14;
+  color: #fff;
+}
+
+/* angles droits partout (sauf les cadres de téléphone) */
+[data-theme="suisse"] [class*="rounded"]:not(.garder-arrondi),
+[data-theme="suisse"] [data-slot] {
+  border-radius: 0 !important;
+}
+[data-theme="suisse"] [class*="shadow"],
+[data-theme="suisse"] [data-slot] {
+  --tw-shadow: 0 0 #0000 !important;
+}
+
+/* titres : gras, serrés */
+[data-theme="suisse"] :is(h1, h2, h3) {
+  font-weight: 800 !important;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+}
+[data-theme="suisse"] .font-display {
+  font-weight: 800 !important;
+  letter-spacing: -0.045em;
+}
+[data-theme="suisse"] .c-titre-section h2 {
+  font-size: 28px;
+}
+
+/* blocs : cadres noirs nets */
+[data-theme="suisse"] .c-carte {
+  border: 1px solid #0a0a0a !important;
+  background-color: #fff !important;
+}
+[data-theme="suisse"] .c-photo {
+  outline: 1px solid #0a0a0a;
+  outline-offset: -1px;
+}
+
+/* étiquettes : chasse fixe */
+[data-theme="suisse"] .c-puce,
+[data-theme="suisse"] .c-accord {
+  font-family: var(--police-mono) !important;
+  font-size: 10px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  border: 1px solid currentColor !important;
+  background: transparent !important;
+  padding: 2px 6px !important;
+}
+[data-theme="suisse"] .c-puce-or {
+  background: #ff3b14 !important;
+  border-color: #ff3b14 !important;
+  color: #fff !important;
+}
+[data-theme="suisse"] .c-accord-non {
+  opacity: 0.45;
+}
+[data-theme="suisse"] .uppercase {
+  letter-spacing: 0.02em;
+}
+
+/* boutons : blocs noirs, rouges au survol */
+[data-theme="suisse"] [data-slot="button"] {
+  font-weight: 700 !important;
+  letter-spacing: -0.01em;
+}
+[data-theme="suisse"] [data-slot="button"][data-variant="outline"] {
+  border: 1px solid #0a0a0a !important;
+}
+[data-theme="suisse"] :is([data-slot="button"].bg-forest-800:hover, .hover\:bg-forest-700:hover) {
+  background-color: #ff3b14 !important;
+}
+[data-theme="suisse"] .bg-gold-500 {
+  color: #fff;
+}
+
+/* champs */
+[data-theme="suisse"] :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"]) {
+  border: 1px solid #0a0a0a !important;
+  background: #fff !important;
+}
+[data-theme="suisse"] :is([data-slot="input"], [data-slot="textarea"]):focus-visible {
+  outline: 2px solid #ff3b14;
+  outline-offset: -1px;
+}
+
+/* panneaux */
+[data-theme="suisse"] :is([data-slot="sheet-content"], [data-slot="dialog-content"], [data-slot="popover-content"]) {
+  border: 1px solid #0a0a0a !important;
+}
+[data-theme="suisse"] :is([data-slot="sheet-overlay"], [data-slot="dialog-overlay"]) {
+  background-color: rgb(255 255 255 / 0.75) !important;
+}
+
+@media (max-width: 1023px) {
+  [data-theme="suisse"] main .sticky.bottom-0 {
+    bottom: calc(56px + env(safe-area-inset-bottom));
+  }
+}
+
+/* bandeau qui défile */
+.suisse-defile {
+  animation: suisse-defile 48s linear infinite;
+}
+@keyframes suisse-defile {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .suisse-defile {
+    animation: none;
+  }
+}
+
+/* carte : noir et blanc franc */
+[data-theme="suisse"] .corvel-tiles {
+  filter: grayscale(1) contrast(1.15) brightness(1.06);
+}
+[data-theme="suisse"] .leaflet-container {
+  background: #f2f2f1;
+}
+[data-theme="suisse"] .ai-shimmer::before,
+[data-theme="suisse"] .ai-shimmer::after {
+  display: none;
+}
+[data-theme="suisse"] .stream-caret::after {
+  background: #ff3b14;
+  width: 0.55ch;
+}
