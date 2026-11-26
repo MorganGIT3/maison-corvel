@@ -70,8 +70,14 @@ export function usePorte(mode: "agence" | "public") {
       if (chiffre) {
         e.preventDefault();
         toucher(chiffre as Touche);
-      } else if (e.key === "Backspace") toucher("effacer");
-      else if (e.key === "Enter") toucher("valider");
+      } else if (e.key === "Backspace") {
+        e.preventDefault();
+        toucher("effacer");
+      } else if (e.key === "Enter") {
+        // sinon Entrée « clique » aussi la touche du pavé qui a le focus et ajoute un chiffre
+        e.preventDefault();
+        toucher("valider");
+      }
     };
     window.addEventListener("keydown", clavier);
     return () => window.removeEventListener("keydown", clavier);
