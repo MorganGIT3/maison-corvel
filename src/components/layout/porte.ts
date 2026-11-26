@@ -24,7 +24,11 @@ export function usePorte(mode: "agence" | "public") {
   const [frappes, setFrappes] = useState(0);
 
   const valider = useCallback(async () => {
-    if (pin.length < 4 || chargement) return;
+    if (chargement) return;
+    if (pin.length < 4) {
+      if (pin.length > 0) setErreur("Le code fait 4 chiffres.");
+      return;
+    }
     setChargement(true);
     setErreur(null);
     try {
@@ -59,8 +63,14 @@ export function usePorte(mode: "agence" | "public") {
   useEffect(() => {
     if (etape !== "code") return;
     const clavier = (e: KeyboardEvent) => {
-      if (/^[0-9]$/.test(e.key)) toucher(e.key as Touche);
-      else if (e.key === "Backspace") toucher("effacer");
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      // Clavier AZERTY : sans Maj, la rangée du haut tape « à & é " ' ( - è _ ç ».
+      // On lit donc la touche physique (Digit0…Digit9, Numpad0…Numpad9) en plus du caractère.
+      const chiffre = /^(?:Digit|Numpad)(\d)$/.exec(e.code)?.[1] ?? (/^[0-9]$/.test(e.key) ? e.key : null);
+      if (chiffre) {
+        e.preventDefault();
+        toucher(chiffre as Touche);
+      } else if (e.key === "Backspace") toucher("effacer");
       else if (e.key === "Enter") toucher("valider");
     };
     window.addEventListener("keydown", clavier);

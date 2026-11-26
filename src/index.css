@@ -212,6 +212,12 @@
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
+  /* Pas de zoom au double-tap : des frappes rapides sur la même touche (0, 0, 0, 0) sont toutes comptées. */
+  button,
+  [role="button"],
+  a {
+    touch-action: manipulation;
+  }
 }
 
 @layer utilities {

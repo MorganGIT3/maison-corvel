@@ -55,15 +55,15 @@ export function Porte({ mode }: ProprietesPorte) {
       <div className="relative hidden p-5 lg:block">
         <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-[40px] bg-[#FFF0BF] p-12">
           <Logo />
-          <div>
+          <div className="relative z-10 max-w-[60%]">
             <h2 className="max-w-md font-display text-[64px] leading-[0.92] font-extrabold tracking-[-0.05em] text-forest-900">
               Le bon bien, <span className="text-[#C8501F]">au bon moment.</span>
             </h2>
             <p className="mt-4 max-w-sm text-[17px] font-semibold text-forest-900/70">Vente, location et estimation à Rennes. Une agence qui vous connaît.</p>
           </div>
-          <MaisonDessinee className="absolute right-6 bottom-6 w-[52%] max-w-[420px]" />
-          <motion.span className="absolute top-24 right-28 size-16 rounded-full bg-[#FFE3D3]" animate={{ y: [0, -12, 0] }} transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }} />
-          <motion.span className="absolute top-48 right-12 size-8 rounded-full bg-[#E3EDD8]" animate={{ y: [0, 10, 0] }} transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }} />
+          <MaisonDessinee className="absolute top-[22%] right-10 w-[44%] max-w-[380px]" />
+          <motion.span className="absolute top-14 right-[52%] size-14 rounded-full bg-[#FFE3D3]" animate={{ y: [0, -12, 0] }} transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }} />
+          <motion.span className="absolute right-16 bottom-24 size-9 rounded-full bg-[#E3EDD8]" animate={{ y: [0, 10, 0] }} transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }} />
         </div>
       </div>
 
