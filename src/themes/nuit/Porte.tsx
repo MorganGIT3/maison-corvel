@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { AnimatePresence, motion, useAnimationControls } from "framer-motion";
 import { ArrowRight, Delete, LoaderCircle } from "lucide-react";
 import { AvatarInitiales } from "@/components/common/Avatar";
-import { TOUCHES, usePorte } from "@/components/layout/porte";
+import { LONGUEUR_CODE, TOUCHES, usePorte } from "@/components/layout/porte";
 import { urlPhoto } from "@/lib/photos";
 import { cn } from "@/lib/utils";
 import { Logo } from "./Logo";
@@ -26,7 +26,7 @@ export function Porte({ mode }: ProprietesPorte) {
   useEffect(() => {
     if (p.refus) secousse.start({ x: [0, -10, 10, -7, 7, -3, 0], transition: { duration: 0.5 } });
   }, [p.refus, secousse]);
-  const cases = Math.max(4, p.pin.length);
+  const cases = LONGUEUR_CODE;
 
   return (
     <div className="relative min-h-dvh overflow-hidden bg-[#0B0A08] text-white">

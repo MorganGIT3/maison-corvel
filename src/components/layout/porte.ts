@@ -8,7 +8,8 @@ import type { Agent } from "@/lib/types";
 
 export const TOUCHES = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "effacer", "0", "valider"] as const;
 export type Touche = (typeof TOUCHES)[number];
-export const LONGUEUR_MAX = 8;
+/** Le code d'accès fait exactement 4 chiffres : on ne peut pas en saisir davantage. */
+export const LONGUEUR_CODE = 4;
 
 export function usePorte(mode: "agence" | "public") {
   const { verifierPin, ouvrir } = useSession();
@@ -25,7 +26,7 @@ export function usePorte(mode: "agence" | "public") {
 
   const valider = useCallback(async () => {
     if (chargement) return;
-    if (pin.length < 4) {
+    if (pin.length < LONGUEUR_CODE) {
       if (pin.length > 0) setErreur("Le code fait 4 chiffres.");
       return;
     }
@@ -55,7 +56,7 @@ export function usePorte(mode: "agence" | "public") {
       if (t === "valider") return void valider();
       setErreur(null);
       setFrappes((n) => n + 1);
-      setPin((p) => (p.length >= LONGUEUR_MAX ? p : p + t));
+      setPin((p) => (p.length >= LONGUEUR_CODE ? p : p + t));
     },
     [valider],
   );
@@ -103,5 +104,5 @@ export function usePorte(mode: "agence" | "public") {
     setErreur(null);
   }, []);
 
-  return { pin, etape, agents, chargement, agentEnCours, erreur, refus, frappes, toucher, choisir, retour, pret: pin.length >= 4 };
+  return { pin, etape, agents, chargement, agentEnCours, erreur, refus, frappes, toucher, choisir, retour, pret: pin.length === LONGUEUR_CODE };
 }

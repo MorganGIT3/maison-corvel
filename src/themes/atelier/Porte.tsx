@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { AnimatePresence, motion, useAnimationControls } from "framer-motion";
 import { ArrowRight, LoaderCircle } from "lucide-react";
 import { AvatarInitiales } from "@/components/common/Avatar";
-import { TOUCHES, usePorte } from "@/components/layout/porte";
+import { LONGUEUR_CODE, TOUCHES, usePorte } from "@/components/layout/porte";
 import { urlPhoto } from "@/lib/photos";
 import { cn } from "@/lib/utils";
 import { Logo } from "./Logo";
@@ -18,7 +18,7 @@ export function Porte({ mode }: ProprietesPorte) {
   useEffect(() => {
     if (p.refus) secousse.start({ x: [0, -8, 8, -5, 5, 0], transition: { duration: 0.4 } });
   }, [p.refus, secousse]);
-  const cases = Math.max(4, p.pin.length);
+  const cases = LONGUEUR_CODE;
 
   return (
     <div className="min-h-dvh bg-cream lg:grid lg:grid-cols-[1.15fr_1fr]">

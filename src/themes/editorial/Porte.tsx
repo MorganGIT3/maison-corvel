@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { AnimatePresence, motion, useAnimationControls } from "framer-motion";
 import { ArrowRight, LoaderCircle } from "lucide-react";
 import { AvatarInitiales } from "@/components/common/Avatar";
-import { TOUCHES, usePorte } from "@/components/layout/porte";
+import { LONGUEUR_CODE, TOUCHES, usePorte } from "@/components/layout/porte";
 import { urlPhoto } from "@/lib/photos";
 import { cn } from "@/lib/utils";
 import { deuxChiffres, numeroSemaine, useAccueil } from "../commun";
@@ -24,7 +24,7 @@ export function Porte({ mode }: ProprietesPorte) {
   useEffect(() => {
     if (p.refus) secousse.start({ x: [0, -14, 12, -8, 6, -3, 0], transition: { duration: 0.45 } });
   }, [p.refus, secousse]);
-  const cases = Math.max(4, p.pin.length);
+  const cases = LONGUEUR_CODE;
   const mois = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric" }).format(new Date());
 
   return (

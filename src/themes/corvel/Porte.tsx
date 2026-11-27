@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useAnimationControls } from "framer-motion";
 import { ArrowRight, Delete, LoaderCircle, ChevronLeft } from "lucide-react";
 import { Logo, Monogramme } from "./Logo";
 import { AvatarInitiales } from "@/components/common/Avatar";
-import { TOUCHES, usePorte } from "@/components/layout/porte";
+import { LONGUEUR_CODE, TOUCHES, usePorte } from "@/components/layout/porte";
 import { EASE } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { urlPhoto } from "@/lib/photos";
@@ -17,7 +17,7 @@ export function Porte({ mode }: ProprietesPorte) {
     if (p.refus) secousse.start({ x: [0, -12, 12, -9, 9, -4, 4, 0], transition: { duration: 0.42 } });
   }, [p.refus, secousse]);
 
-  const nbPoints = Math.max(6, p.pin.length);
+  const nbPoints = LONGUEUR_CODE;
 
   return (
     <div className="relative min-h-dvh overflow-hidden bg-cream lg:grid lg:grid-cols-[1.05fr_1fr]">

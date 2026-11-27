@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { AnimatePresence, motion, useAnimationControls } from "framer-motion";
 import { ArrowRight, Delete, LoaderCircle } from "lucide-react";
 import { AvatarInitiales } from "@/components/common/Avatar";
-import { TOUCHES, usePorte } from "@/components/layout/porte";
+import { LONGUEUR_CODE, TOUCHES, usePorte } from "@/components/layout/porte";
 import { cn } from "@/lib/utils";
 import { Logo } from "./Logo";
 import { MaisonDessinee } from "./Hero";
@@ -46,7 +46,7 @@ export function Porte({ mode }: ProprietesPorte) {
   useEffect(() => {
     if (p.refus) secousse.start({ rotate: [0, -4, 4, -3, 3, 0], transition: { duration: 0.45 } });
   }, [p.refus, secousse]);
-  const cases = Math.max(4, p.pin.length);
+  const cases = LONGUEUR_CODE;
   const ouverte = p.etape === "agents";
 
   return (
